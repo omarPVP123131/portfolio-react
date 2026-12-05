@@ -43,7 +43,7 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/jest": "^27.5.2",
-    "@types/node": "^22.8.1"
+    "@types/node": "^26.6.11"
   },
   "description": "Portafolio personal bilingüe (ES/EN) de Omar Palomares Velasco — sistemas y software en Rust.",
   "author": "Omar Palomares Velasco",
