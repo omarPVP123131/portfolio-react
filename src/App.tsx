@@ -245,6 +245,25 @@ function CheckIcon() {
   );
 }
 
+// Hover-to-play: captured animations are real captures; they only play while the
+// visitor wants them (hover/focus). ~120 ms delay kills accidental flickers; the
+// poster is the static default everywhere (and always for reduced-motion users).
+const HOVER_PLAY_DELAY_MS = 120;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" &&
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const canHoverAndPrefetch = () =>
+  typeof navigator !== "undefined" &&
+  window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+  !(navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    ?.saveData &&
+  !/(^|-)2g$/.test(
+    (navigator as unknown as { connection?: { effectiveType?: string } }).connection?.effectiveType || ""
+  );
+
 function ProjectImage({
   project,
   className,
@@ -256,20 +275,56 @@ function ProjectImage({
   alt: string;
   eager?: boolean;
 }) {
+  const timerRef = useRef<number | null>(null);
+  const [playing, setPlaying] = useState(eager);
+  const animated = project.animated === true && !prefersReducedMotion();
+
+  // Prefetch the animation once the page is idle (hover-capable + economical networks only)
+  useEffect(() => {
+    if (project.animated !== true || !canHoverAndPrefetch() || typeof document === "undefined") return;
+    const idle =
+      (window as unknown as { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback ??
+      ((cb: () => void) => window.setTimeout(cb, 1800));
+    const id = idle(() => {
+      const link = document.createElement("link");
+      link.rel = "prefetch";
+      link.as = "image";
+      link.href = project.screenshot as string;
+      document.head.appendChild(link);
+    });
+    return () => {
+      (window as unknown as { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback?.(id);
+    };
+  }, [project.animated, project.screenshot]);
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) window.clearTimeout(timerRef.current);
+    },
+    []
+  );
+
   if (!project.screenshot) return null;
-  const animated = project.animated === true;
+
+  const poster = project.poster || project.posterWebp || project.screenshot;
+  const src = animated ? (playing ? project.screenshot : poster) : project.screenshot;
+  const startPlay = () => {
+    if (!animated) return;
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setPlaying(true), HOVER_PLAY_DELAY_MS);
+  };
+  const stopPlay = () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = null;
+    setPlaying(false);
+  };
+
   return (
-    <picture>
-      {animated && project.posterWebp && (
-        <source media="(prefers-reduced-motion: reduce)" srcSet={project.posterWebp} type="image/webp" />
-      )}
-      {animated && project.poster && (
-        <source media="(prefers-reduced-motion: reduce)" srcSet={project.poster} />
-      )}
+    <picture onMouseEnter={startPlay} onMouseLeave={stopPlay} onFocus={startPlay} onBlur={stopPlay}>
       {!animated && project.screenshotWebp && <source srcSet={project.screenshotWebp} type="image/webp" />}
       <img
         className={className}
-        src={project.screenshot}
+        src={src}
         alt={alt}
         width={project.width}
         height={project.height}
