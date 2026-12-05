@@ -266,7 +266,7 @@ export const projects: Project[] = [
     link: "https://github.com/omarPVP123131/Autofact",
     section: "featured",
     status: { label: { es: "En desarrollo", en: "In development" }, tone: "building" },
-    screenshot: "/images/project-autofact-demo.gif",
+    screenshot: "/images/project-autofact-demo.webp",
     animated: true,
     posterWebp: "/images/project-autofact-poster.webp",
     width: 1100,
