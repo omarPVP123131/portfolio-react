@@ -188,7 +188,14 @@ export const projects: Project[] = [
     link: "https://github.com/omarPVP123131/NetScope",
     section: "more",
     status: { label: { es: "En planificación", en: "In planning" }, tone: "planning" },
-    caption: "netscope — propuesta documentada, sin código aún",
+    screenshot: "/images/project-netscope-docs.webp",
+    width: 1280,
+    height: 860,
+    screenshotAlt: {
+      es: "docs/MOCKUPS.md del repositorio real: boceto ASCII de la ventana principal de NetScope (lista, detalle y bytes) con un banner aclarando que no hay código todavía.",
+      en: "The real repo docs/MOCKUPS.md: ASCII sketch of NetScope's main window (list, detail, bytes) with a banner stating there is no code yet.",
+    },
+    caption: "netscope — el wireframe documentado, sin código aún",
   },
   {
     slug: "abada-lang",
@@ -273,6 +280,13 @@ export const projects: Project[] = [
       es: "Colaboración con Leonardo Miguel Vega Carbajal",
       en: "In collaboration with Leonardo Miguel Vega Carbajal",
     },
-    caption: "lomp — del fuente al silicio, sin atajos",
+    screenshot: "/images/project-lomp-docs.webp",
+    width: 1280,
+    height: 860,
+    screenshotAlt: {
+      es: "Especificación real del repositorio (docs/spec.tex): objetivo del proyecto y Torre de Bootstrapping, Fases 0 a 4, con un banner aclarando que no hay código todavía.",
+      en: "The real repo spec (docs/spec.tex): project goal and the Bootstrapping Tower, Phases 0–4, with a banner stating there is no code yet.",
+    },
+    caption: "lomp — la torre de bootstrapping, especificada",
   },
 ];
