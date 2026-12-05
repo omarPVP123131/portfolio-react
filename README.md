@@ -11,7 +11,7 @@ Portafolio personal, bilingüe (ES/EN), de **Omar Palomares Velasco** — desarr
 > **English:** Personal bilingual portfolio of Omar Palomares Velasco — a systems-focused software engineer in Mexico. Editorial dark identity, self-hosted type, real captures only, prudent claims. Spanish is the primary reading language; the site toggles ES/EN.
 
 - **Repositorio:** https://github.com/omarPVP123131
-- **Estado:** v5.7 (2026-12-05). Lighthouse re-medido tras la migración a capturas reales: **móvil 99 / 100 / 100 / 100** · **desktop 100 / 100 / 100 / 100** (Performance / Accesibilidad / Best Practices / SEO), LCP móvil 1.9 s, CLS 0.005. Carga inicial 452 KB → ~506 KB incluidas fuentes con preload. Paquete de mejora (10 puntos): contraste AA en los 4 temas (`--muted-2`), escala tipográfica fluida, preload de fuentes, skeletons de captura, tokens de movimiento (`--dur-1..4`, `--stagger`), densidad móvil y tap-targets ≥ 34 px, `srcset`/`sizes` para posters (640/960/original), code-split de paleta y boot, presupuesto en CI (assets + bundle + contraste + tests) y suite de tests (7/7). Novedades anteriores del paquete v5.6: En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades del paquete: piano retirado, SEO completo (og.png 1200×630, canonical, JSON-LD, `sitemap.xml`), Lighthouse **95 / Accesibilidad 96 / Best Practices 96 / SEO 100**, carga inicial 1134 KB → 452 KB (fuentes hasheadas, WebP animados, eager solo en el primer proyecto), manifest PWA completo (`maskable`, `scope`, `id`), CI (`tsc --noEmit` + build) y Dependabot. Se retiró la sección de música (piano) para enfocar el taller en producto.
+- **Estado:** v6.0 (2026-12-05). **Migración de Create React App a Vite 6 + vitest** (react-scripts eliminado; TypeScript 5.7; build idéntico en peso: entry ~63 kB gz, chunks async de paleta y boot; QA multi-ancho automatizada 10/10 × ES/EN). Lighthouse tras la migración: **móvil 99 / 100 / 100 / 100** (LCP 1.8 s, CLS 0.006) · **desktop 100 / 100 / 100 / 100** (LCP 0.5 s). CI en Node 26 verde (suite de 8 tests, presupuestos de assets/bundle/contraste). En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades anteriores (v5.7): Lighthouse re-medido tras la migración a capturas reales: **móvil 99 / 100 / 100 / 100** · **desktop 100 / 100 / 100 / 100** (Performance / Accesibilidad / Best Practices / SEO), LCP móvil 1.9 s, CLS 0.005. Carga inicial 452 KB → ~506 KB incluidas fuentes con preload. Paquete de mejora (10 puntos): contraste AA en los 4 temas (`--muted-2`), escala tipográfica fluida, preload de fuentes, skeletons de captura, tokens de movimiento (`--dur-1..4`, `--stagger`), densidad móvil y tap-targets ≥ 34 px, `srcset`/`sizes` para posters (640/960/original), code-split de paleta y boot, presupuesto en CI (assets + bundle + contraste + tests) y suite de tests (7/7). Novedades anteriores del paquete v5.6: En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades del paquete: piano retirado, SEO completo (og.png 1200×630, canonical, JSON-LD, `sitemap.xml`), Lighthouse **95 / Accesibilidad 96 / Best Practices 96 / SEO 100**, carga inicial 1134 KB → 452 KB (fuentes hasheadas, WebP animados, eager solo en el primer proyecto), manifest PWA completo (`maskable`, `scope`, `id`), CI (`tsc --noEmit` + build) y Dependabot. Se retiró la sección de música (piano) para enfocar el taller en producto.
 
 ---
 
@@ -63,7 +63,7 @@ Las notas de los repositorios públicos pueden estar desactualizadas; por eso la
 
 ## Stack
 
-- **React 18 + TypeScript** (strict) sobre **Create React App** (`react-scripts` 5).
+- **React 18 + TypeScript** (strict, 5.7) sobre **Vite 6** (dev server + build, `@vitejs/plugin-react`).
 - **CSS propio** sin frameworks ni preprocesadores: custom properties, `clamp()`, grid/flex, `@media print`, `@supports (animation-timeline: view())`.
 - **Tipografías autoalojadas** (~63 KB latin total): Space Grotesk (texto/display) y JetBrains Mono (metadatos/terminal). Sin Google Fonts ni CDN.
 - **Iconos propios** como componentes SVG inline.
@@ -91,9 +91,11 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 
 | Comando | Qué hace |
 |---|---|
-| `npm start` | Servidor de desarrollo con hot reload |
-| `npm run build` | Build de producción en `build/` (minificado, con media hasheado) |
-| `npm test` | Suite de humo con Testing Library (**7/7**: render, idioma, paleta Ctrl+K, lightbox + focus trap, capturas) |
+| `npm start` / `npm run dev` | Servidor de desarrollo Vite (hot reload) en :3000 |
+| `npm run build` | Build de producción en `build/` (`tsc --noEmit` + Vite, minificado, assets hasheados) |
+| `npm test` | Suite con Testing Library + **vitest** (**8/8**: render, idioma, paleta Ctrl+K/trap Tab, lightbox + focus trap, capturas) |
+| `npm run qa` | QA multi-ancho automatizada (Playwright sobre Chromium: 320–1440 px × ES/EN; requiere `/usr/bin/chromium` u opcional `CHROMIUM_PATH`) |
+| `npm run preview` | Sirve el build de producción localmente |
 | `npm ci` | Instalación limpia y reproducible desde `package-lock.json` |
 
 ## Estructura del repositorio
@@ -115,7 +117,7 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 │   └── index.html         # Meta/OG/JSON-LD (canonical al dominio en vivo)
 ├── .github/               # CI (Node, tsc, build) + Dependabot + plantillas
 ├── build/                 # Salida de producción (gitignored)
-└── vercel.json            # Framework CRA, output build/, redespliegue automático
+└── vercel.json            # Framework Vite, output build/, redespliegue automático
 ```
 
 ## Identidad visual y temas
@@ -128,7 +130,7 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 
 ## Accesibilidad y calidad
 
-Medido sobre el sitio en vivo (Lighthouse 12, Chromium headless, 2026-12-05):
+Medido sobre el sitio en vivo tras la migración a Vite (Lighthouse 12, Chromium headless, 2026-12-05):
 
 | Categoría | Móvil | Desktop |
 |---|---|---|
@@ -157,7 +159,7 @@ Los PDF **no se editan a mano**; se edita el HTML y se regenera. El EN es una tr
 
 ## Despliegue
 
-Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. El repositorio incluye `vercel.json` (framework Create React App, build `npm run build`, salida `build/`): el repo ya está importado: cada push a `main` redespliega solo. En vivo en **https://portfolio-react-nine-xi.vercel.app/**.
+Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. El repositorio incluye `vercel.json` (framework Vite, build `npm run build`, salida `build/`): el repo ya está importado: cada push a `main` redespliega solo. En vivo en **https://portfolio-react-nine-xi.vercel.app/**.
 
 ## Privacidad
 
@@ -171,8 +173,10 @@ El repositorio vive en GitHub: https://github.com/omarPVP123131/portfolio-react
 El historial se reescribió el 2026-12-05 para dejarlo limpio: un commit inicial
 con la v5.5 purgada (sin archivos de trabajo ni secretos), autor
 `omarPVP123131 <omarPVP123131@users.noreply.github.com>`. A partir de ahí, cada
-cambio es un commit descriptivo sobre `main`. El CI (GitHub Actions) compila y
-verifica tipos en cada push y PR; Dependabot propone actualizaciones semanales.
+cambio es un commit descriptivo sobre `main`. El CI (GitHub Actions, Node 26) presupuesta assets y bundle, verifica contraste
+de diseño (4 temas), tipos, tests (vitest) y build en cada push y PR; Dependabot
+propone actualizaciones semanales (las mayores incompatibles se ignoran en
+`.github/dependabot.yml`).
 
 ## Limitaciones conocidas
 
@@ -186,7 +190,7 @@ verifica tipos en cada push y PR; Dependabot propone actualizaciones semanales.
 - **0 dependencias sin uso** (EmailJS, framer-motion, swiper, Radix,
   shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`,
   `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de
-  dependencias es hoy react + react-scripts + typescript.
+  dependencias es hoy react + react-dom; el toolchain vive en devDependencies (vite, vitest, typescript).
 
 ## Licencia
 
