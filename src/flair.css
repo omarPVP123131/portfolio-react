@@ -29,7 +29,7 @@
 .contact-section { position: relative; }
 .contact-section > :not(.hexfield) { position: relative; }
 @media (max-width: 960px) {
-  .hexfield-hero { width: 100%; opacity: .045; }
+  .hexfield-hero { width: 100%; opacity: .03; }
   .hexfield-contact { display: none; }
 }
 

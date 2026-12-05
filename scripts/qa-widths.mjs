@@ -19,6 +19,23 @@ const browser = await chromium.launch({
 });
 
 let failures = 0;
+// Capturas de los 4 temas a 375 px (identidad visual)
+for (const theme of ["phosphor", "amber", "cyan", "graphite"]) {
+  const ctx = await browser.newContext({ viewport: { width: 375, height: 900 } });
+  await ctx.addInitScript((t) => {
+    try {
+      sessionStorage.setItem("portfolio-boot-seen", "1");
+      localStorage.setItem("portfolio-theme", t);
+    } catch { /* ignore */ }
+  }, theme);
+  const page = await ctx.newPage();
+  await page.goto(BASE, { waitUntil: "networkidle", timeout: 30000 });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: `${OUT}/theme-${theme}.png` });
+  console.log(`theme ${theme}: captura OK`);
+  await ctx.close();
+}
+
 for (const lang of ["es", "en"]) {
   for (const w of widths) {
     const ctx = await browser.newContext({
