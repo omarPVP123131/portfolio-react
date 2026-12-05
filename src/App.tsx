@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "./data/projects";
+import posterManifest from "./generated/poster-srcset.json";
 import { Language, Project, ThemeVariant } from "./types";
 import { flair } from "./data/flair-copy";
 import { TermCtx } from "./lib/terminal";
@@ -269,11 +270,13 @@ function ProjectImage({
   className,
   alt,
   eager = false,
+  sizes,
 }: {
   project: Project;
   className?: string;
   alt: string;
   eager?: boolean;
+  sizes?: string;
 }) {
   const timerRef = useRef<number | null>(null);
   const [playing, setPlaying] = useState(eager);
@@ -307,8 +310,11 @@ function ProjectImage({
   const [loaded, setLoaded] = useState(false);
   if (!project.screenshot) return null;
 
-  const poster = project.poster || project.posterWebp || project.screenshot;
+  const poster = project.posterWebp || project.poster || project.screenshot;
   const src = animated ? (playing ? project.screenshot : poster) : project.screenshot;
+  // srcset solo sobre el frame estático (el GIF/WebP animado pesa demasiado para 640w).
+  const staticSrc = src === poster ? src : undefined;
+  const srcset = staticSrc && sizes ? (posterManifest as Record<string, { srcset: string }>)[staticSrc]?.srcset : undefined;
   const startPlay = () => {
     if (!animated) return;
     if (timerRef.current) window.clearTimeout(timerRef.current);
@@ -326,6 +332,8 @@ function ProjectImage({
       <img
         className={className}
         src={src}
+        srcSet={srcset}
+        sizes={srcset ? sizes : undefined}
         alt={alt}
         width={project.width}
         height={project.height}
@@ -396,6 +404,7 @@ function ProjectCard({
             className="case-shot"
             alt={project.screenshotAlt?.[language] || ""}
             eager={eager}
+            sizes="(max-width: 720px) 100vw, (max-width: 1100px) 60vw, 660px"
           />
         )}
         {project.playgroundUrl && (
@@ -855,6 +864,7 @@ function App() {
                         project={project}
                         className="workshop-thumb-img"
                         alt={project.screenshotAlt?.[language] || project.title}
+                        sizes="96px"
                       />
                     </button>
                   )}
@@ -995,6 +1005,7 @@ function App() {
               className="lightbox-img"
               alt={lightbox.screenshotAlt?.[language] || lightbox.title}
               eager
+              sizes="(max-width: 720px) 100vw, 1100px"
             />
             <p className="lightbox-caption">{t.lightboxHint}</p>
           </div>

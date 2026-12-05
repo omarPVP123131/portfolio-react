@@ -1,0 +1,50 @@
+{
+  "/images/project-abada-poster.webp": {
+    "srcset": "/images/project-abada-poster-640.webp 640w, /images/project-abada-poster-960.webp 960w, /images/project-abada-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-autofact-poster.webp": {
+    "srcset": "/images/project-autofact-poster-640.webp 640w, /images/project-autofact-poster-960.webp 960w, /images/project-autofact-poster.webp 1100w",
+    "width": 1100
+  },
+  "/images/project-dualidad-poster.webp": {
+    "srcset": "/images/project-dualidad-poster-640.webp 640w, /images/project-dualidad-poster.webp 720w",
+    "width": 720
+  },
+  "/images/project-lomp-poster.webp": {
+    "srcset": "/images/project-lomp-poster-640.webp 640w, /images/project-lomp-poster-960.webp 960w, /images/project-lomp-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-lumen-poster.webp": {
+    "srcset": "/images/project-lumen-poster-640.webp 640w, /images/project-lumen-poster-960.webp 960w, /images/project-lumen-poster.webp 1600w",
+    "width": 1600
+  },
+  "/images/project-mathlab-poster.webp": {
+    "srcset": "/images/project-mathlab-poster-640.webp 640w, /images/project-mathlab-poster-960.webp 960w, /images/project-mathlab-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-netscope-poster.webp": {
+    "srcset": "/images/project-netscope-poster-640.webp 640w, /images/project-netscope-poster-960.webp 960w, /images/project-netscope-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-netsniffer-poster.webp": {
+    "srcset": "/images/project-netsniffer-poster-640.webp 640w, /images/project-netsniffer-poster-960.webp 960w, /images/project-netsniffer-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-photolab-poster.webp": {
+    "srcset": "/images/project-photolab-poster-640.webp 640w, /images/project-photolab-poster-960.webp 960w, /images/project-photolab-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-portix-poster.webp": {
+    "srcset": "/images/project-portix-poster-640.webp 640w, /images/project-portix-poster-960.webp 960w, /images/project-portix-poster.webp 1024w",
+    "width": 1024
+  },
+  "/images/project-pos-poster.webp": {
+    "srcset": "/images/project-pos-poster-640.webp 640w, /images/project-pos-poster-960.webp 960w, /images/project-pos-poster.webp 1280w",
+    "width": 1280
+  },
+  "/images/project-zaphyr-poster.webp": {
+    "srcset": "/images/project-zaphyr-poster-640.webp 640w, /images/project-zaphyr-poster-960.webp 960w, /images/project-zaphyr-poster.webp 1280w",
+    "width": 1280
+  }
+}
