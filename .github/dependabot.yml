@@ -8,3 +8,20 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
+    # CRA 5 / react-scripts fija el toolchain: las mayores que dependabot propone
+    # rompen el build (react 19 vs peer deps, TS >= 5 vs react-scripts, tipos de
+    # node más nuevos que TypeScript 4.9). Ignorar esas mayores; parches y menores
+    # siguen llegando. Migrar a Vite elimina la causa raíz (pendiente).
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
