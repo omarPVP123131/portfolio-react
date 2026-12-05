@@ -34,9 +34,3 @@ export type Project = {
   /** Public URL of a live demo that can be run inline (loaded only after an explicit click). */
   playgroundUrl?: string;
 };
-
-export type MusicPiece = {
-  title: string;
-  detail?: LocalizedCopy;
-  href?: string;
-};

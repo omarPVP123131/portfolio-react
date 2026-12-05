@@ -2,13 +2,11 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "./data/projects";
 import { Language, Project, ThemeVariant } from "./types";
 import { flair } from "./data/flair-copy";
-import { musicPieces } from "./data/music";
 import { TermCtx } from "./lib/terminal";
 import BootScreen, { shouldBoot } from "./components/BootScreen";
 import CommandPalette, { PaletteItem } from "./components/CommandPalette";
 import HeroTerminal from "./components/HeroTerminal";
 import HexField from "./components/HexField";
-import MiniPiano from "./components/MiniPiano";
 import "./app.css";
 import "./flair.css";
 
@@ -607,7 +605,6 @@ function App() {
     { id: "go-top", group: fp.go, label: fp.top, run: () => goto("top") },
     { id: "go-work", group: fp.go, label: fp.work, keywords: "proyectos projects", run: () => goto("work") },
     { id: "go-approach", group: fp.go, label: fp.approach, keywords: "about", run: () => goto("approach") },
-    { id: "go-music", group: fp.go, label: fp.music, keywords: "piano compongo", run: () => goto("music") },
     { id: "go-contact", group: fp.go, label: fp.contact, keywords: "email", run: () => goto("contact") },
     ...projects.map((p) => ({
       id: `p-${p.slug}`,
@@ -843,37 +840,9 @@ function App() {
           </div>
         </section>
 
-        <section id="music" className="music-section section-shell">
-          <div className="music-grid">
-            <div>
-              <p className="kicker"><span className="addr" aria-hidden="true">0x4000</span>{flair[language].music.kicker}</p>
-              <h2>{flair[language].music.title}</h2>
-              <p className="music-body">{flair[language].music.body}</p>
-              {musicPieces.length > 0 && (
-                <ul className="music-list" aria-label={flair[language].music.listLabel}>
-                  {musicPieces.map((piece) => (
-                    <li key={piece.title}>
-                      {piece.href ? (
-                        <a href={piece.href} target="_blank" rel="noreferrer">{piece.title}</a>
-                      ) : (
-                        <strong>{piece.title}</strong>
-                      )}
-                      {piece.detail && <span>{piece.detail[language]}</span>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-            <div className="music-instrument">
-              <MiniPiano label={flair[language].music.pianoLabel} />
-              <p className="music-hint">{flair[language].music.hint}</p>
-            </div>
-          </div>
-        </section>
-
         <section id="contact" className="contact-section section-shell">
           <HexField className="hexfield-contact" />
-          <p className="kicker"><span className="addr" aria-hidden="true">0x5000</span>{t.contactKicker}</p>
+          <p className="kicker"><span className="addr" aria-hidden="true">0x4000</span>{t.contactKicker}</p>
           <h2>{t.contactTitle}</h2>
           <p className="contact-body">{t.contactBody}</p>
           <div className="contact-actions">

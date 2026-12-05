@@ -27,7 +27,7 @@ export default function BootScreen({
     "OP.SYS 5.5 · portfolio",
     "[ ok ] loader   fonts · theme · locale",
     `[ ok ] memory   projects.ts · ${projectCount} entries`,
-    "[ ok ] vfs      /work /approach /music /contact",
+    "[ ok ] vfs      /work /approach /contact",
     "[ ok ] desktop  ready",
   ];
   const [shown, setShown] = useState(1);

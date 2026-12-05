@@ -1,5 +1,5 @@
 /* v5.5 — identidad "sistema": terminal viva, arranque, paleta, direcciones de memoria,
-   hexdump, ficha técnica, foco de cursor, scanlines y teclado de piano.
+   hexdump, ficha técnica, foco de cursor y scanlines.
    Todo CSS propio; el movimiento respeta prefers-reduced-motion. */
 
 /* ---------- Direcciones de memoria ---------- */
@@ -181,32 +181,10 @@
   }
 }
 
-/* ---------- Música ---------- */
-.music-section { padding-block: var(--section-y); border-top: 1px solid var(--line); }
-.music-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
-.music-grid h2 { margin: 11px 0 0; font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; letter-spacing: -.035em; line-height: .99; text-wrap: balance; }
-.music-body { margin: 18px 0 0; max-width: 46ch; color: var(--muted); font-size: 16.5px; line-height: 1.65; }
-.music-hint { margin: 14px 0 0; font: 11px var(--mono); letter-spacing: .06em; color: var(--muted-2); }
-.music-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 8px; }
-.music-list li { display: grid; gap: 2px; padding-left: 12px; border-left: 2px solid var(--accent); }
-.music-list span { color: var(--muted); font-size: 14px; }
-.piano { position: relative; width: 100%; max-width: 560px; height: clamp(150px, 22vw, 220px); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
-.pkey {
-  position: absolute; top: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px;
-  border: 1px solid var(--line-strong); font: 700 11px var(--mono); cursor: pointer;
-  transition: background .08s ease, transform .08s ease, box-shadow .12s ease;
-}
-.pkey-white { width: 12.5%; height: 100%; border-radius: 0 0 7px 7px; background: color-mix(in srgb, var(--ink) 94%, var(--bg)); color: var(--accent-ink); }
-.pkey-black { width: 8%; height: 60%; z-index: 2; border-radius: 0 0 5px 5px; background: var(--panel-3); color: var(--muted); border-color: var(--line-strong); }
-.pkey.is-down { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 26px color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(2px); }
-.pkey:focus-visible { outline: 2px solid var(--accent); outline-offset: -5px; z-index: 3; }
-@media (max-width: 860px) { .music-grid { grid-template-columns: 1fr; } }
-
 /* ---------- Anclas bajo el header fijo ---------- */
-.work-section, .approach-section, .music-section, .contact-section { scroll-margin-top: 60px; }
+.work-section, .approach-section, .contact-section { scroll-margin-top: 60px; }
 
 @media print { .boot, .palette-backdrop, .hexfield, .addr-readout, .palette-trigger, .term-chips { display: none !important; } }
 @media (prefers-reduced-motion: reduce) {
   .case-media::after { transition: none; }
-  .pkey { transition: none; }
 }

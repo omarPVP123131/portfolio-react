@@ -23,7 +23,7 @@ export type TermCtx = {
 };
 
 export const COMMAND_NAMES = [
-  "help", "ls", "cat", "open", "whoami", "neofetch", "theme", "lang", "cv", "contact", "music", "goto", "clear",
+  "help", "ls", "cat", "open", "whoami", "neofetch", "theme", "lang", "cv", "contact", "goto", "clear",
 ];
 
 const strip = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -51,7 +51,6 @@ const SECTIONS: Record<string, string> = {
   top: "top", inicio: "top",
   work: "work", trabajo: "work", proyectos: "work", projects: "work",
   approach: "approach", enfoque: "approach",
-  music: "music", musica: "music",
   contact: "contact", contacto: "contact",
 };
 
@@ -81,8 +80,7 @@ export function run(raw: string, ctx: TermCtx): Line[] | "clear" {
         ["theme [nombre]", "fosforo | ambar | cian | grafito"],
         ["lang es|en", tr("cambia el idioma", "switch language")],
         ["cv · contact", tr("CV y contacto", "résumé and contact")],
-        ["goto <sección>", "work | approach | music | contact"],
-        ["music", tr("la parte que no es código", "the non-code part")],
+        ["goto <sección>", "work | approach | contact"],
         ["clear", tr("limpia la pantalla", "clear the screen")],
       ];
       rows.forEach(([a, b]) => out.push({ kind: "out", text: `${a.padEnd(19)}${b}` }));
@@ -205,18 +203,11 @@ export function run(raw: string, ctx: TermCtx): Line[] | "clear" {
       return out;
     }
 
-    case "music":
-    case "musica": {
-      ctx.goto("music");
-      out.push({ kind: "ok", text: tr("compongo piano. Bajando al teclado…", "I compose piano. Scrolling to the keyboard…") });
-      return out;
-    }
-
     case "goto":
     case "cd": {
       const id = SECTIONS[strip(arg).replace(/^\//, "")];
       if (!id) {
-        out.push({ kind: "err", text: tr("secciones: work | approach | music | contact", "sections: work | approach | music | contact") });
+        out.push({ kind: "err", text: tr("secciones: work | approach | contact", "sections: work | approach | contact") });
         return out;
       }
       ctx.goto(id);
