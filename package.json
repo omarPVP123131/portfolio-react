@@ -24,7 +24,7 @@
     "@types/node": "^22.8.1",
     "@types/react": "^18.3.32",
     "@types/react-dom": "^18.3.7",
-    "@vitejs/plugin-react": "^4.7.0",
+    "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^25.0.1",
     "playwright-core": "^1.49.1",
     "typescript": "~5.7",
