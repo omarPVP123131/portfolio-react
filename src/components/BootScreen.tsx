@@ -48,9 +48,9 @@ export default function BootScreen({
       timers.push(window.setTimeout(onDone, 260));
     };
     for (let i = 1; i < lines.length; i += 1) {
-      timers.push(window.setTimeout(() => setShown(i + 1), i * 240));
+      timers.push(window.setTimeout(() => setShown(i + 1), i * 160));
     }
-    timers.push(window.setTimeout(finish, lines.length * 240 + 120));
+    timers.push(window.setTimeout(finish, lines.length * 160 + 120));
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", finish);

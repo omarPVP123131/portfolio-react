@@ -765,14 +765,14 @@ function App() {
             <p className="section-aside">{t.workAside}</p>
           </div>
           <div className="case-list">
-            {featuredProjects.map((project) => (
+            {featuredProjects.map((project, i) => (
               <ProjectCard
                 key={project.slug}
                 project={project}
                 language={language}
                 index={projects.indexOf(project)}
                 onOpen={openLightbox}
-                eager
+                eager={i === 0}
               />
             ))}
           </div>
