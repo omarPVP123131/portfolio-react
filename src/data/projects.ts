@@ -70,7 +70,7 @@ export const projects: Project[] = [
       href: "https://github.com/omarPVP123131/Software-Casero-Proyect/releases/latest",
       label: { es: "Descarga Windows", en: "Windows download" },
     },
-    screenshot: "/images/project-photolab-demo.gif",
+    screenshot: "/images/project-photolab-demo.webp",
     animated: true,
     posterWebp: "/images/project-photolab-poster.webp",
     width: 1152,
