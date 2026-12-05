@@ -11,17 +11,34 @@
     <meta property="og:site_name" content="Omar Palomares Velasco" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:locale:alternate" content="en_US" />
-    <!-- Al desplegar: og:url y og:image deben ser URL ABSOLUTAS del dominio final.
-         %PUBLIC_URL% es relativo hasta que se defina PUBLIC_URL en el build. -->
-    <meta property="og:image" content="%PUBLIC_URL%/images/og.png" />
+    <!-- Al desplegar en Vercel: actualiza el dominio en og:url y canonical con la URL final. -->
+    <meta property="og:url" content="https://portfolio-react.vercel.app/" />
+    <link rel="canonical" href="https://portfolio-react.vercel.app/" />
+    <meta property="og:image" content="https://portfolio-react.vercel.app/images/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Portada del portafolio de Omar Palomares Velasco: nombre, descripción y el escritorio real de Portix OS." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Omar Palomares Velasco — Desarrollador de sistemas y software" />
     <meta name="twitter:description" content="Sistema operativo propio, un lenguaje con compilador propio y software de escritorio real en Rust." />
-    <meta name="twitter:image" content="%PUBLIC_URL%/images/og.png" />
+    <meta name="twitter:image" content="https://portfolio-react.vercel.app/images/og.png" />
     <meta name="author" content="Omar Palomares Velasco" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Omar Palomares Velasco",
+      "jobTitle": "Desarrollador de sistemas y software",
+      "url": "https://portfolio-react.vercel.app/",
+      "email": "omarpalvel@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Valle de Chalco", "addressCountry": "MX" },
+      "sameAs": [
+        "https://github.com/omarPVP123131",
+        "https://www.linkedin.com/in/omar-palomares-velasco-b9ab04416/"
+      ],
+      "knowsAbout": ["Rust", "Sistemas operativos", "Compiladores", "WASM", "Python"]
+    }
+    </script>
     <script>
       (function () {
         var theme = 'phosphor';

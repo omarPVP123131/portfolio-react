@@ -24,7 +24,8 @@ const isThemeVariant = (value: string | null): value is ThemeVariant =>
   value === "phosphor" || value === "amber" || value === "cyan" || value === "graphite";
 const KBD_LABEL =
   typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform || "") ? "⌘K" : "Ctrl K";
-const isGif = (src?: string) => !!src && src.toLowerCase().endsWith(".gif");
+const isAnimated = (src?: string) =>
+  !!src && (src.toLowerCase().endsWith(".gif") || src.toLowerCase().endsWith(".webp"));
 const CV_PATH: Record<Language, string> = {
   es: "/cv-omar-palomares-velasco-es.pdf",
   en: "/cv-omar-palomares-velasco-en.pdf",
@@ -275,7 +276,7 @@ function ProjectImage({
   eager?: boolean;
 }) {
   if (!project.screenshot) return null;
-  const animated = isGif(project.screenshot);
+  const animated = isAnimated(project.screenshot);
   return (
     <picture>
       {animated && project.posterWebp && (

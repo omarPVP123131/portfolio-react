@@ -220,6 +220,7 @@ a:hover .arrow-icon { transform: translate(2px, -2px); }
 }
 .btn-primary { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
 .btn-primary:hover { background: var(--accent-strong); transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
 .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); background: transparent; }
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 .btn-large { min-height: 52px; padding: 0 22px; font-size: 14px; }
