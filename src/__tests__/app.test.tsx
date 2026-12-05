@@ -38,6 +38,17 @@ test("Ctrl+K abre la paleta y Escape la cierra", async () => {
   );
 });
 
+test("Tab dentro de la paleta no saca el foco del input (trap)", async () => {
+  render(<App />);
+  fireEvent.keyDown(window, { key: "k", ctrlKey: true });
+  const palette = await screen.findByRole("dialog", { name: /paleta de comandos/i });
+  const input = palette.querySelector("input") as HTMLInputElement;
+  expect(document.activeElement).toBe(input);
+
+  fireEvent.keyDown(palette, { key: "Tab" });
+  expect(document.activeElement).toBe(input);
+});
+
 test("la paleta filtra resultados por texto", async () => {
   render(<App />);
   fireEvent.keyDown(window, { key: "k", ctrlKey: true });

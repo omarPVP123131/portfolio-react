@@ -17,7 +17,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "qa": "node scripts/qa-widths.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -43,7 +44,8 @@
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/jest": "^27.5.2",
-    "@types/node": "^22.8.1"
+    "@types/node": "^22.8.1",
+    "playwright-core": "^1.49.1"
   },
   "description": "Portafolio personal bilingüe (ES/EN) de Omar Palomares Velasco — sistemas y software en Rust.",
   "author": "Omar Palomares Velasco",
