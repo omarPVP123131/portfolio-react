@@ -784,6 +784,21 @@ function App() {
                     </span>
                     <span className="workshop-detail">{project.detail[language]}</span>
                   </a>
+                  {project.screenshot && (
+                    <button
+                      type="button"
+                      className="workshop-thumb"
+                      onClick={() => openLightbox(project)}
+                      aria-label={`${t.expandCapture}: ${project.title}`}
+                      title={t.expandCapture}
+                    >
+                      <ProjectImage
+                        project={project}
+                        className="workshop-thumb-img"
+                        alt={project.screenshotAlt?.[language] || project.title}
+                      />
+                    </button>
+                  )}
                   <span className="workshop-arrow" aria-hidden="true">
                     <ArrowIcon />
                   </span>
