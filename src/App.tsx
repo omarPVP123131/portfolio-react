@@ -266,7 +266,7 @@ const canHoverAndPrefetch = () =>
   window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
   !(navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection
     ?.saveData &&
-  !/(^|-)2g$/.test(
+  !/(^|-)(2g|3g)$/.test(
     (navigator as unknown as { connection?: { effectiveType?: string } }).connection?.effectiveType || ""
   );
 
@@ -343,6 +343,7 @@ function ProjectImage({
         width={project.width}
         height={project.height}
         loading={eager ? "eager" : "lazy"}
+        fetchPriority={eager ? "high" : "auto"}
         decoding="async"
         onLoad={() => setLoaded(true)}
         onError={() => setLoaded(true)}

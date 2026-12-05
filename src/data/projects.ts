@@ -148,7 +148,7 @@ export const projects: Project[] = [
     status: { label: { es: "Disponible", en: "Available" }, tone: "available" },
     screenshot: "/images/project-netsniffer-real.gif",
     animated: true,
-    poster: "/images/project-netsniffer-real.png",
+    poster: "/images/project-netsniffer-real.webp",
     posterWebp: "/images/project-netsniffer-poster.webp",
     width: 1280,
     height: 996,

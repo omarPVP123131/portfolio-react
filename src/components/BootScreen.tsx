@@ -34,12 +34,12 @@ export default function BootScreen({
         /* optional */
       }
       setLeaving(true);
-      timers.push(window.setTimeout(onDone, 260));
+      timers.push(window.setTimeout(onDone, 200));
     };
     for (let i = 1; i < lines.length; i += 1) {
-      timers.push(window.setTimeout(() => setShown(i + 1), i * 160));
+      timers.push(window.setTimeout(() => setShown(i + 1), i * 90));
     }
-    timers.push(window.setTimeout(finish, lines.length * 160 + 120));
+    timers.push(window.setTimeout(finish, lines.length * 90 + 80));
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", finish);
