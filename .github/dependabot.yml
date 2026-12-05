@@ -9,18 +9,11 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     # Mayores no adoptables sin decisión explícita del autor:
-    # react/react-dom 19 (API y ciclo de render cambian; el código es 18.3.1),
-    # typescript 7 (port nativo; el toolchain es 5.7 estable), @types/* mayores
-    # que no corresponden a la línea en uso. Parches y menores siguen llegando.
+    # typescript 7 (port nativo; el toolchain es 5.9.x), @vitejs/plugin-react 6
+    # (peer vite ^8), vitest 5 y jsdom 31 (mayores de test sin auditar aún).
+    # react/react-dom/@types React 19 ya adoptados (v6.1.0); parches y menores
+    # siguen llegando.
     ignore:
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/react-dom"
-        update-types: ["version-update:semver-major"]
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node"

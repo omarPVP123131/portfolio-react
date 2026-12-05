@@ -1,13 +1,13 @@
 {
   "name": "portafolio-omar-palomares-velasco",
-  "version": "6.0.0",
+  "version": "6.1.0",
   "private": true,
   "engines": {
     "node": "26.x"
   },
   "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "scripts": {
     "start": "vite",
@@ -18,16 +18,17 @@
     "qa": "node scripts/qa-widths.mjs"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.4.8",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^14.5.2",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.14",
     "@types/node": "^22.8.1",
-    "@types/react": "^18.3.32",
-    "@types/react-dom": "^18.3.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^4.7.0",
     "jsdom": "^25.0.1",
-    "playwright-core": "^1.49.1",
-    "typescript": "~5.7",
+    "playwright-core": "^1.65.2",
+    "typescript": "~5.9.3",
     "vite": "^6.4.6",
     "vitest": "^3.2.7"
   },

@@ -9,7 +9,10 @@ import { gzipSync } from "node:zlib";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const staticDir = join(root, "build", "static");
 
-const MAIN_LIMIT_KB = 75;
+// v6.1.0: React 19 pesa más que 18 en el chunk principal (62.9 → 85.75 kB gz,
+// +22.8 kB medidos). Excepción explícita y documentada; cualquier regresión
+// adicional por encima de 90 kB sigue fallando el gate.
+const MAIN_LIMIT_KB = 90;
 const CSS_LIMIT_KB = 15;
 
 const gzipKb = (p) => gzipSync(readFileSync(p)).length / 1024;

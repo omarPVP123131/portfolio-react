@@ -41,5 +41,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Presupuesto de bundle (main ≤ 75 kB gzip, CSS ≤ 15 kB)
+      - name: Presupuesto de bundle (entry ≤ 90 kB gzip, CSS ≤ 15 kB)
         run: node scripts/check-bundle.mjs
