@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/omarPVP123131/portfolio-react/actions/workflows/ci.yml/badge.svg)](https://github.com/omarPVP123131/portfolio-react/actions/workflows/ci.yml)
 [![Node 26](https://img.shields.io/badge/node-26-339933)](https://nodejs.org/)
-[![React 18](https://img.shields.io/badge/react-18-61dafb)](https://react.dev/)
+[![React 19](https://img.shields.io/badge/react-19-61dafb)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/typescript-5.x-3178c6)](https://www.typescriptlang.org/)
 [![Licencia: todos los derechos reservados](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-lightgrey)](LICENSE)
 
