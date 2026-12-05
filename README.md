@@ -165,13 +165,13 @@ Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Clo
 
 - Sin analítica, cookies de tracking ni peticiones a terceros.
 - La edad mostrada se calcula en cliente desde la fecha de nacimiento; no se hardcodea.
-- Los CVs viven en Google Drive como archivos **privados**; su publicación queda pendiente de aprobación explícita del autor.
+- Los CVs viven en Google Drive como archivos **privados**; su publicación queda pendiente de mi aprobación explícita.
 ## Historial del repositorio
 
 El repositorio vive en GitHub: https://github.com/omarPVP123131/portfolio-react
 
 El historial se reescribió el 2026-12-05 para dejarlo limpio: un commit inicial
-con la v5.5 purgada (sin archivos de trabajo ni secretos), autor
+con la v5.5 purgada (sin archivos de trabajo ni secretos), firmado por
 `omarPVP123131 <omarPVP123131@users.noreply.github.com>`. A partir de ahí, cada
 cambio es un commit descriptivo sobre `main`. El CI (GitHub Actions, Node 26) presupuesta assets y bundle, verifica contraste
 de diseño (4 temas), tipos, tests (vitest) y build en cada push y PR; Dependabot
@@ -194,4 +194,4 @@ propone actualizaciones semanales (las mayores incompatibles se ignoran en
 
 ## Licencia
 
-Todos los derechos reservados. Este es el portafolio personal de Omar Palomares Velasco: el código, los textos, las capturas y los logos son suyos. No se autoriza republicación, redistribución ni uso comercial sin permiso explícito. Los proyectos enlazados tienen sus propias licencias en sus repositorios.
+Todos los derechos reservados. Este es mi portafolio: el código, los textos, las capturas y los logos son míos. No se autoriza republicación, redistribución ni uso comercial sin mi permiso explícito. Los proyectos enlazados tienen sus propias licencias en sus repositorios.

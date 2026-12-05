@@ -74,7 +74,7 @@ ${projects.map((p) => `- **${p.title}** — ${p.detail.es} (${repo(p)})`).join("
 - CV (ES): ${SITE}/cv-omar-palomares-velasco-es.pdf
 - CV (EN): ${SITE}/cv-omar-palomares-velasco-en.pdf
 
-> Generado en build time desde src/data/projects.ts; lista siempre sincronizada con el sitio.
+> Lo genero desde src/data/projects.ts en cada build — siempre sincronizado con el sitio.
 `;
 writeFileSync(join(root, "build", "llms.txt"), llms);
 console.log(`gen-noscript: noscript + build/llms.txt generados (${projects.length} proyectos)`);

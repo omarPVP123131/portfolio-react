@@ -8,7 +8,7 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
-    # Mayores no adoptables sin decisión explícita del autor:
+    # Mayores no adoptables sin mi decisión explícita:
     # typescript 7 (port nativo; el toolchain es 5.9.x), @vitejs/plugin-react 6
     # (peer vite ^8). vite 7, vitest 5 y jsdom 31 ya adoptados (v6.2.0);
     # react/react-dom/@types React 19 adoptados (v6.1.0); parches y menores llegan.
