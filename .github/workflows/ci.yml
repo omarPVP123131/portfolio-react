@@ -26,8 +26,20 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Presupuesto de assets
+        run: node scripts/check-assets.mjs
+
+      - name: Presupuesto de assets de contraste (tokens × 4 temas)
+        run: node scripts/contrast.mjs
+
       - name: Type check
         run: npx tsc --noEmit
 
+      - name: Tests
+        run: CI=true npx react-scripts test --watchAll=false --ci
+
       - name: Build
         run: npm run build
+
+      - name: Presupuesto de bundle (main ≤ 75 kB gzip, CSS ≤ 15 kB)
+        run: node scripts/check-bundle.mjs
