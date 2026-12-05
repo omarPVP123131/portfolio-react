@@ -36,3 +36,6 @@ docs/audit/
 e2e-results/
 test-results/
 playwright-report/
+
+# Prerender SSR (fase 2 SEO/IA) — carpeta intermedia de build
+/build-ssr

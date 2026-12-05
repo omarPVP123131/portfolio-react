@@ -1,6 +1,6 @@
 {
   "name": "portafolio-omar-palomares-velasco",
-  "version": "6.4.0",
+  "version": "6.5.0",
   "private": true,
   "engines": {
     "node": "26.x"
@@ -16,7 +16,8 @@
     "preview": "vite preview --host",
     "test": "vitest run",
     "qa": "node scripts/qa-widths.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "postbuild": "node scripts/gen-noscript.mjs && node scripts/prerender.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

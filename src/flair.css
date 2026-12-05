@@ -97,6 +97,7 @@
 
 /* ---------- Arranque ---------- */
 .boot {
+  animation: boot-in .18s ease both;
   position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; justify-content: center;
   padding: 0 clamp(24px, 8vw, 120px); background: var(--bg); transition: opacity var(--dur-3) ease;
 }
@@ -239,3 +240,5 @@
   .availability { font-size: 8px; padding: 5px 8px; }
   .term-log { height: 220px; }
 }
+/* boot post-hidratación (fase prerender): fade-in breve */
+@keyframes boot-in { from { opacity: 0 } to { opacity: 1 } }

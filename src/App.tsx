@@ -289,16 +289,23 @@ function ProjectImage({
   // Autoplay solo con hover fino (desktop): en táctil se muestra el poster —
   // el GIF de Portix es la secuencia de arranque (casi negro) y en un teléfono
   // no hay hover con el que reanudarlo.
-  const [playing, setPlaying] = useState(() => {
-    const animatedNow = project.animated === true && !prefersReducedMotion();
-    if (!autoplay || !animatedNow) return false;
-    return (
-      typeof window !== "undefined" &&
+  // Determinista (SSR = primer render del cliente): autoplay y reduced-motion se
+  // deciden DESPUÉS de hidratar; hasta entonces se muestra el poster estático.
+  const [playing, setPlaying] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  useEffect(() => {
+    setReducedMotion(prefersReducedMotion());
+  }, []);
+  const animated = project.animated === true && !reducedMotion;
+  useEffect(() => {
+    if (!autoplay || project.animated !== true || prefersReducedMotion()) return;
+    if (
       typeof window.matchMedia === "function" &&
       window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    );
-  });
-  const animated = project.animated === true && !prefersReducedMotion();
+    ) {
+      setPlaying(true);
+    }
+  }, [autoplay, project.animated]);
 
   // Prefetch the animation once the page is idle (hover-capable + economical networks only)
   useEffect(() => {
@@ -329,7 +336,13 @@ function ProjectImage({
   if (!project.screenshot) return null;
 
   const poster = project.posterWebp || project.poster || project.screenshot;
-  const src = animated ? (playing ? project.screenshot : poster) : project.screenshot;
+  // Animados: poster estático hasta hover/autoplay; reduced-motion SIEMPRE poster.
+  const src =
+    project.animated === true
+      ? animated && playing
+        ? project.screenshot
+        : poster
+      : project.screenshot;
   // srcset solo sobre el frame estático (el GIF/WebP animado pesa demasiado para 640w).
   const staticSrc = src === poster ? src : undefined;
   const srcset = staticSrc && sizes ? (posterManifest as Record<string, { srcset: string }>)[staticSrc]?.srcset : undefined;
@@ -480,25 +493,31 @@ function ProjectCard({
 }
 
 function App() {
-  const [language, setLanguage] = useState<Language>(() => {
-    try {
-      const saved = window.localStorage.getItem("portfolio-language");
-      return saved === "en" ? "en" : "es";
-    } catch {
-      return "es";
-    }
-  });
-  const [theme, setTheme] = useState<ThemeVariant>(() => {
-    try {
-      const saved = window.localStorage.getItem("portfolio-theme");
-      return isThemeVariant(saved) ? saved : "phosphor";
-    } catch {
-      return "phosphor";
-    }
-  });
+  // Determinista para que el HTML prerenderizado hidrate sin mismatch: el
+  // primer render siempre usa "es"/"phosphor" (el SSR no puede leer localStorage).
+  // Las preferencias guardadas se aplican DESPUÉS de hidratar (useEffect abajo).
+  const [language, setLanguage] = useState<Language>("es");
+  const [theme, setTheme] = useState<ThemeVariant>("phosphor");
   const [lightbox, setLightbox] = useState<Project | null>(null);
   const [emailCopied, setEmailCopied] = useState(false);
-  const [booting, setBooting] = useState<boolean>(() => shouldBoot());
+  // El HTML prerenderizado (fase prerender) debe coincidir byte a byte con el
+  // primer render del cliente → el arranque se decide DESPUÉS de hidratar.
+  const [booting, setBooting] = useState<boolean>(false);
+  useEffect(() => {
+    if (shouldBoot()) setBooting(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Preferencias guardadas → aplicar tras hidratar (el SSR renderiza defaults).
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem("portfolio-language") === "en") setLanguage("en");
+      const savedTheme = window.localStorage.getItem("portfolio-theme");
+      if (isThemeVariant(savedTheme)) setTheme(savedTheme);
+    } catch {
+      /* sin localStorage → defaults */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const addrRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
@@ -917,7 +936,7 @@ function App() {
                   <p className="edu-kicker">{t.eduKicker}</p>
                   <ul className="edu-list">
                     {eduItems.map((item) => (
-                      <li key={item}>{item}</li>
+                      <li key={item} suppressHydrationWarning>{item}</li>
                     ))}
                   </ul>
                 </div>
@@ -958,7 +977,7 @@ function App() {
           <footer className="site-footer">
             <div className="footer-left">
               <a className="footer-brand" href="#top">OP<span>.</span></a>
-              <span>© {new Date().getFullYear()} Omar Palomares Velasco</span>
+              <span suppressHydrationWarning>© {new Date().getFullYear()} Omar Palomares Velasco</span>
               <span className="footer-note">{t.footerNote}</span>
             </div>
             <div className="footer-right">
