@@ -1,3 +1,6 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+
+# Al desplegar en Vercel: actualiza el dominio del sitemap con la URL final.
+Sitemap: https://portfolio-react-nine-xi.vercel.app/sitemap.xml

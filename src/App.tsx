@@ -58,9 +58,6 @@ type Copy = {
   workKicker: string;
   workTitle: string;
   workAside: string;
-  nowKicker: string;
-  nowTitle: string;
-  nowItems: { title: string; detail: string; href: string }[];
   workshopKicker: string;
   workshopTitle: string;
   workshopAside: string;
@@ -109,16 +106,9 @@ const copy: Record<Language, Copy> = {
     workKicker: "TRABAJO SELECCIONADO",
     workTitle: "Lo que he construido.",
     workAside: "Cada proyecto enlaza a su código. Las capturas son reales.",
-    nowKicker: "AHORA",
-    nowTitle: "En este momento.",
-    nowItems: [
-      { title: "Portix OS", detail: "x86_64: memoria, VFS, drivers y escritorio gráfico — capa por capa.", href: "https://github.com/omarPVP123131/Portix-OS" },
-      { title: "Lumen", detail: "VM, borrow checker y un compilador diseñado para autocompilarse.", href: "https://github.com/omarPVP123131/Lumen" },
-      { title: "POS Rust", detail: "Punto de venta para abarrotes: egui, SQLite y atajos F1–F12.", href: "https://github.com/omarPVP123131/Pos-Rust" },
-    ],
     workshopKicker: "EN DESARROLLO",
     workshopTitle: "También en el taller.",
-    workshopAside: "Estos tres van por detrás del trabajo destacado. Todo sigue en desarrollo.",
+    workshopAside: "Van por detrás del trabajo destacado: experimentales, en desarrollo o en planificación.",
     source: "Repositorio",
     approachKicker: "ENFOQUE",
     approachTitle: "Pienso como sistema. Construyo como producto.",
@@ -172,16 +162,9 @@ const copy: Record<Language, Copy> = {
     workKicker: "SELECTED WORK",
     workTitle: "What I’ve built.",
     workAside: "Every project links to its code. Every capture is real.",
-    nowKicker: "RIGHT NOW",
-    nowTitle: "What I’m doing now.",
-    nowItems: [
-      { title: "Portix OS", detail: "x86_64: memory, VFS, drivers, and a graphical desktop — layer by layer.", href: "https://github.com/omarPVP123131/Portix-OS" },
-      { title: "Lumen", detail: "VM, borrow checker, and a compiler built to self-host.", href: "https://github.com/omarPVP123131/Lumen" },
-      { title: "POS Rust", detail: "Grocery point-of-sale: egui, SQLite, and F1–F12 shortcuts.", href: "https://github.com/omarPVP123131/Pos-Rust" },
-    ],
     workshopKicker: "IN PROGRESS",
     workshopTitle: "Also in the workshop.",
-    workshopAside: "These three trail the featured work. All still in development.",
+    workshopAside: "Behind the featured work: experimental, in development, or in planning.",
     source: "Repository",
     approachKicker: "APPROACH",
     approachTitle: "I think in systems. I ship like a product.",

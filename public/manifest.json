@@ -1,6 +1,10 @@
 {
+  "id": "/",
   "short_name": "Omar Palomares",
   "name": "Omar Palomares Velasco — Systems & Software",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["portfolio", "productivity"],
   "icons": [
     {
       "src": "favicon.svg",
@@ -19,10 +23,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "logo512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ],
   "start_url": ".",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait",
   "theme_color": "#0b0f0d",
   "background_color": "#0b0f0d",
   "description": "Portafolio de Omar Palomares Velasco — sistemas y software en Rust."

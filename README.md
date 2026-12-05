@@ -11,8 +11,7 @@ Portafolio personal, bilingüe (ES/EN), de **Omar Palomares Velasco** — desarr
 > **English:** Personal bilingual portfolio of Omar Palomares Velasco — a systems-focused software engineer in Mexico. Editorial dark identity, self-hosted type, real captures only, prudent claims. Spanish is the primary reading language; the site toggles ES/EN.
 
 - **Repositorio:** https://github.com/omarPVP123131
-- **Estado:** v5.5 (2026-12-04). Novedades: terminal interactiva en el hero (`help`, `ls`, `cat`, `theme`, `lang`, `cv`…), arranque `OP.SYS` de ~1.5 s (una vez por sesión, saltable, desactivado con reduced-motion), paleta de comandos `Ctrl/⌘ K`, secciones como direcciones de memoria + hexdump decorativo, ficha técnica por proyecto, foco de cursor y scanlines al pasar sobre capturas, sección de música con teclado de piano (Web Audio, sin archivos), y botón «Ejecutar playground» (activo cuando `playgroundUrl` está definido en `projects.ts`; solo carga el iframe tras un clic). Se retiró el bloque «Ahora» (repetía los tres primeros proyectos). Estilos nuevos en `src/flair.css`; componentes en `src/components/`.
-- **Estado anterior:** v5.4 (2026-11-24). Sin publicar ni empujar a ningún destino todavía — el despliegue es una decisión pendiente del autor.
+- **Estado:** v5.6 (2026-12-05). En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades del paquete: piano retirado, SEO completo (og.png 1200×630, canonical, JSON-LD, `sitemap.xml`), Lighthouse **95 / Accesibilidad 96 / Best Practices 96 / SEO 100**, carga inicial 1134 KB → 452 KB (fuentes hasheadas, WebP animados, eager solo en el primer proyecto), manifest PWA completo (`maskable`, `scope`, `id`), CI (`tsc --noEmit` + build) y Dependabot. Se retiró la sección de música (piano) para enfocar el taller en producto.
 
 ---
 
@@ -102,24 +101,21 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 ```
 ├── src/
 │   ├── App.tsx            # La aplicación completa (i18n, temas, lightbox, secciones)
-│   ├── app.css            # Todo el CSS (tokens, temas, print, responsive, v5.3)
-│   ├── data/projects.ts   # Datos de proyectos (ES/EN, rutas de capturas reales)
-│   ├── fonts/             # Space Grotesk + JetBrains Mono (latin, woff2)
-│   ├── lib/utils.ts       # Utilidades (cx)
-│   └── index.tsx, index.css, types/
+│   ├── app.css            # CSS base (tokens, temas, print, responsive)
+│   ├── flair.css          # Estilos v5 (terminal, hero, hexdump)
+│   ├── data/              # projects.ts (proyectos) + flair-copy.ts + utils
+│   ├── components/        # BootScreen, ProjectImage, íconos…
+│   ├── fonts/             # Space Grotesk + JetBrains Mono (latin, woff2, hasheadas)
+│   └── index.tsx, index.css, types/, lib/
 ├── public/
-│   ├── images/            # Capturas y GIFs reales (WebP + fallback PNG/GIF)
-│   ├── fonts/             # Mismas fuentes, servidas desde la raíz
+│   ├── images/            # Capturas reales (WebP + PNG) y og.png (1200×630)
 │   ├── cv-omar-palomares-velasco-{es,en}.pdf
-│   ├── manifest.json (tema oscuro) · favicon.svg · robots.txt
-│   └── index.html         # Meta/OG/preload de fuentes
-├── cv/                    # Fuentes HTML de los CVs + PDFs generados (1 página Carta)
-├── docs/
-│   └── design-research.md # Investigación de diseño 2026 aplicada (§ fuentes, § criterios de aceptación)
-├── build/                 # Salida de producción (gitignored; se distribuye en los paquetes .zip)
-├── LEEME.txt              # Guía rápida del paquete distribuible
-├── HISTORIAL-GIT.md       # Historial legible del repo (incluido en los .zip)
-└── HISTORIAL-GIT.bundle   # `git clone HISTORIAL-GIT.bundle` restaura el historial completo
+│   ├── manifest.json      # PWA oscuro (maskable, scope, id)
+│   ├── robots.txt · sitemap.xml · favicon.svg · logo*.png
+│   └── index.html         # Meta/OG/JSON-LD (canonical al dominio en vivo)
+├── .github/               # CI (Node, tsc, build) + Dependabot + plantillas
+├── build/                 # Salida de producción (gitignored)
+└── vercel.json            # Framework CRA, output build/, redespliegue automático
 ```
 
 ## Identidad visual y temas
@@ -161,32 +157,38 @@ Los PDF **no se editan a mano**; se edita el HTML y se regenera. El EN es una tr
 
 ## Despliegue
 
-Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. El repositorio incluye `vercel.json` (framework Create React App, build `npm run build`, salida `build/`): basta importar el repo en Vercel para desplegar, con redespliegue automático en cada push a `main`. **El despliegue en Vercel aún está pendiente de la importación del repositorio por el autor.**
+Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. El repositorio incluye `vercel.json` (framework Create React App, build `npm run build`, salida `build/`): el repo ya está importado: cada push a `main` redespliega solo. En vivo en **https://portfolio-react-nine-xi.vercel.app/**.
 
 ## Privacidad
 
 - Sin analítica, cookies de tracking ni peticiones a terceros.
 - La edad mostrada se calcula en cliente desde la fecha de nacimiento; no se hardcodea.
 - Los CVs viven en Google Drive como archivos **privados**; su publicación queda pendiente de aprobación explícita del autor.
-
 ## Historial del repositorio
 
-El historial completo viaja en dos artefactos (el directorio `.git` no se incluye en los paquetes):
+El repositorio vive en GitHub: https://github.com/omarPVP123131/portfolio-react
 
-- **`HISTORIAL-GIT.md`** — lectura humana: commit por commit, con fechas, autores y mensajes.
-- **`HISTORIAL-GIT.bundle`** — para restaurar el repositorio completo tal como está: `git clone HISTORIAL-GIT.bundle portafolio-restaurado`.
-
-Timeline: `320578e` (feb 2025, "final") → `7060356` v5.3 (nov 2026): consolidación del rediseño (tipografía self-hosted, print/320 px, manifest oscuro), curación editorial (kickers `$`, encuadre de capturas, móvil compacto), arreglo de accesibilidad (targets, nombres accesibles), CVs de una página → `feae68b` auditoría final (OG image, manifest completo, nombre/versión del paquete) → `f3edccb` historial completo. Ver `HISTORIAL-GIT.md`.
+El historial se reescribió el 2026-12-05 para dejarlo limpio: un commit inicial
+con la v5.5 purgada (sin archivos de trabajo ni secretos), autor
+`omarPVP123131 <omarPVP123131@users.noreply.github.com>`. A partir de ahí, cada
+cambio es un commit descriptivo sobre `main`. El CI (GitHub Actions) compila y
+verifica tipos en cada push y PR; Dependabot propone actualizaciones semanales.
 
 ## Limitaciones conocidas
 
-- **`npm test` no tiene suite** — la verificación es build limpio + QA visual multi-ancho + Lighthouse. Una suite de humo (render sin errores) sería bienvenida.
-- **Performance 89–92 local:** el servidor estático local no comprime ni cachea; en un hosting real (brotli + cache-control de`. El grafo de dependencias es hoy react + react-scripts + typescript.
-
-## Licencia
-
-Todos los derechos reservados. Este es el portafolio personal de Omar Palomares Velasco: el código, los textos, las capturas y los logos son suyos. No se autoriza republicación, redistribución ni uso comercial sin permiso explícito. Los proyectos enlazados tienen sus propias licencias en sus repositorios.
-0 dependencias sin uso (EmailJS, framer-motion, swiper, Radix, shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`, `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de dependencias es hoy react + react-scripts + typescript.
+- **`npm test` no tiene suite** — la verificación es build limpio + type-check
+  (`tsc --noEmit`) + QA visual multi-ancho + Lighthouse (95/96/96/100). Una
+  suite de humo (render sin errores) sería bienvenida.
+- **LCP ~2.8 s:** el arranque `OP.SYS` (~0.9 s, una vez por sesión) retrasa el
+  primer contenido significativo por diseño. Es la firma visual del sitio; se
+  puede saltar con cualquier tecla o clic.
+- **Despliegue pendiente:** `vercel.json` está listo, pero la importación del
+  repositorio en Vercel aún no se ha hecho. El dominio en `index.html`,
+  `robots.txt` y `sitemap.xml` es placeholder hasta entonces.
+- **0 dependencias sin uso** (EmailJS, framer-motion, swiper, Radix,
+  shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`,
+  `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de
+  dependencias es hoy react + react-scripts + typescript.
 
 ## Licencia
 
