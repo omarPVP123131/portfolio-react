@@ -18,7 +18,7 @@
     "qa": "node scripts/qa-widths.mjs"
   },
   "devDependencies": {
-    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^14.5.2",
     "@types/node": "^22.8.1",
