@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // QA multi-ancho: sin overflow horizontal y sin errores de consola/JS, en
-// 5 anchos × ES/EN. Uso: node scripts/qa-widths.mjs [URL]
+// 11 anchos + 2 landscapes × ES/EN. Uso: node scripts/qa-widths.mjs [URL]
 // Requiere playwright-core (npm i --no-save playwright-core) y un Chromium
 // en /usr/bin/chromium (o CHROMIUM_PATH).
 import { chromium } from "playwright-core";
@@ -10,8 +10,19 @@ const BASE = process.argv[2] || "http://127.0.0.1:8123/";
 const OUT = "/tmp/qa-widths";
 mkdirSync(OUT, { recursive: true });
 
-const widths = [320, 375, 768, 1024, 1440];
-const executablePath = process.env.CHROMIUM_PATH || "/usr/bin/chromium";
+// Anchos clásicos + populares reales (iPhone 12/13/14: 390, iPhone 14/15 Pro Max: 430,
+// Pixel: 412, iPhone SE 2ª gen: 375, pequeños: 320/360) + 600/820 intermedios.
+const widths = [320, 360, 375, 390, 412, 430, 600, 768, 820, 1024, 1440];
+// Orientación landscape en dos móviles comunes (844×390, 915×412).
+const landscapes = [
+  { width: 844, height: 390 },
+  { width: 915, height: 412 },
+];
+// Prioridad: CHROMIUM_PATH del entorno → Chromium del sistema → el que descarga Playwright.
+import { existsSync } from "node:fs";
+const executablePath =
+  process.env.CHROMIUM_PATH ||
+  (existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : chromium.executablePath());
 
 const browser = await chromium.launch({
   executablePath,
@@ -19,9 +30,9 @@ const browser = await chromium.launch({
 });
 
 let failures = 0;
-// Capturas de los 4 temas a 375 px (identidad visual)
+// Capturas de los 4 temas a 390 px (iPhone actual) (identidad visual)
 for (const theme of ["phosphor", "amber", "cyan", "graphite"]) {
-  const ctx = await browser.newContext({ viewport: { width: 375, height: 900 } });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   await ctx.addInitScript((t) => {
     try {
       sessionStorage.setItem("portfolio-boot-seen", "1");
@@ -37,9 +48,10 @@ for (const theme of ["phosphor", "amber", "cyan", "graphite"]) {
 }
 
 for (const lang of ["es", "en"]) {
-  for (const w of widths) {
+  for (const vp of [...widths.map((w) => ({ width: w, height: 900 })), ...landscapes]) {
+    const w = vp.width;
     const ctx = await browser.newContext({
-      viewport: { width: w, height: 900 },
+      viewport: vp,
       locale: lang === "es" ? "es-MX" : "en-US",
     });
     await ctx.addInitScript((l) => {
@@ -60,8 +72,9 @@ for (const lang of ["es", "en"]) {
     await page.screenshot({ path: `${OUT}/${lang}-${w}.png` });
     const ok = overflow <= 0 && errors.length === 0;
     if (!ok) failures += 1;
+    const tag = `${lang} ${String(w).padStart(4)}×${vp.height}px`;
     console.log(
-      `${lang} ${String(w).padStart(4)}px  overflow:${overflow >= 0 ? "+" : ""}${overflow}px  errores:${errors.length}${errors.length ? "  → " + errors.slice(0, 2).join(" | ") : ""}  ${ok ? "OK" : "FAIL"}`
+      `${tag}  overflow:${overflow >= 0 ? "+" : ""}${overflow}px  errores:${errors.length}${errors.length ? "  → " + errors.slice(0, 2).join(" | ") : ""}  ${ok ? "OK" : "FAIL"}`
     );
     await ctx.close();
   }
