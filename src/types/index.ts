@@ -21,6 +21,8 @@ export type Project = {
   credit?: LocalizedCopy;
   screenshot?: string;
   screenshotWebp?: string;
+  /** true only when the screenshot is genuinely animated (WebP/GIF animation). */
+  animated?: boolean;
   poster?: string;
   posterWebp?: string;
   width?: number;
