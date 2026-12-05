@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Sitio en vivo
+    url: https://portfolio-react.vercel.app/
+    about: Visita el portafolio publicado
+  - name: Repositorio del autor
+    url: https://github.com/omarPVP123131
+    about: Otros proyectos de Omar Palomares Velasco

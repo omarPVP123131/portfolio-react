@@ -1,0 +1,15 @@
+# Normaliza finales de línea a LF en el repo
+* text=auto eol=lf
+
+# Binarios: no normalizar, diff binario
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.zip binary
+*.bundle binary

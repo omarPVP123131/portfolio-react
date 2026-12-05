@@ -1,5 +1,11 @@
 # Omar Palomares Velasco — Portafolio
 
+[![CI](https://github.com/omarPVP123131/portfolio-react/actions/workflows/ci.yml/badge.svg)](https://github.com/omarPVP123131/portfolio-react/actions/workflows/ci.yml)
+[![Node 26](https://img.shields.io/badge/node-26-339933)](https://nodejs.org/)
+[![React 18](https://img.shields.io/badge/react-18-61dafb)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/typescript-5.x-3178c6)](https://www.typescriptlang.org/)
+[![Licencia: todos los derechos reservados](https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-lightgrey)](LICENSE)
+
 Portafolio personal, bilingüe (ES/EN), de **Omar Palomares Velasco** — desarrollador de software enfocado en sistemas: sistemas operativos, lenguajes de programación, compiladores y producto real, casi siempre en **Rust**. Valle de Chalco, Valle de México · remoto.
 
 > **English:** Personal bilingual portfolio of Omar Palomares Velasco — a systems-focused software engineer in Mexico. Editorial dark identity, self-hosted type, real captures only, prudent claims. Spanish is the primary reading language; the site toggles ES/EN.
@@ -155,7 +161,7 @@ Los PDF **no se editan a mano**; se edita el HTML y se regenera. El EN es una tr
 
 ## Despliegue
 
-Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. **Este despliegue aún no se ha hecho** — es una decisión del autor.
+Cualquier hosting estático sirve el contenido de `build/` (Vercel, Netlify, Cloudflare Pages, GitHub Pages). No hay funciones serverless, ni base de datos, ni variables de entorno. El repositorio incluye `vercel.json` (framework Create React App, build `npm run build`, salida `build/`): basta importar el repo en Vercel para desplegar, con redespliegue automático en cada push a `main`. **El despliegue en Vercel aún está pendiente de la importación del repositorio por el autor.**
 
 ## Privacidad
 
@@ -175,10 +181,12 @@ Timeline: `320578e` (feb 2025, "final") → `7060356` v5.3 (nov 2026): consolida
 ## Limitaciones conocidas
 
 - **`npm test` no tiene suite** — la verificación es build limpio + QA visual multi-ancho + Lighthouse. Una suite de humo (render sin errores) sería bienvenida.
-- **Performance 89–92 local:** el servidor estático local no comprime ni cachea; en un hosting real (brotli + cache-control de assets hasheados) sube. El peso de los GIFs de demo (varios MB) es el techo de LCP.
-- **Facturación de assets:** `build/` se regenera con `npm run build`; nunca se edita a mano.
-- Los detalles de implementación de **POS Rust** y el alcance real de **Zaphyr** deben leerse en sus repositorios; el portafolio los describe con la información pública disponible.
-- El scaffold original traía ~40 dependencias sin uso (EmailJS, framer-motion, swiper, Radix, shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`, `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de dependencias es hoy react + react-scripts + typescript.
+- **Performance 89–92 local:** el servidor estático local no comprime ni cachea; en un hosting real (brotli + cache-control de`. El grafo de dependencias es hoy react + react-scripts + typescript.
+
+## Licencia
+
+Todos los derechos reservados. Este es el portafolio personal de Omar Palomares Velasco: el código, los textos, las capturas y los logos son suyos. No se autoriza republicación, redistribución ni uso comercial sin permiso explícito. Los proyectos enlazados tienen sus propias licencias en sus repositorios.
+0 dependencias sin uso (EmailJS, framer-motion, swiper, Radix, shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`, `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de dependencias es hoy react + react-scripts + typescript.
 
 ## Licencia
 
