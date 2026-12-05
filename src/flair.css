@@ -6,7 +6,7 @@
 .addr { text-transform: none; margin-right: .9em; color: var(--muted-2); font-weight: 600; letter-spacing: .08em; }
 .addr-readout {
   position: fixed; z-index: 30; left: 16px; bottom: 14px; display: none;
-  font: 600 11px var(--mono); letter-spacing: .1em; color: var(--muted-2);
+  font: 600 12px var(--mono); letter-spacing: .1em; color: var(--muted-2);
   writing-mode: horizontal-tb; pointer-events: none;
 }
 @media (min-width: 1280px) { .addr-readout { display: block; } }
@@ -21,7 +21,7 @@
   mask-image: linear-gradient(90deg, transparent, #000 38%, #000 66%, transparent), linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
   mask-composite: intersect;
 }
-.hexfield::before { content: attr(data-dump); display: block; white-space: pre; font: 11px/1.9 var(--mono); padding: 36px 24px; }
+.hexfield::before { content: attr(data-dump); display: block; white-space: pre; font: 12px/1.9 var(--mono); padding: 36px 24px; }
 .hexfield-hero { top: 0; right: 0; bottom: 0; width: min(54%, 700px); }
 .hexfield-contact { top: 24px; right: 0; height: 420px; width: min(52%, 600px); }
 .hero-section { overflow: hidden; }
@@ -48,7 +48,7 @@
 .term-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 10px 14px; border-bottom: 1px solid var(--line);
-  font: 700 11px var(--mono); letter-spacing: .06em; color: var(--muted);
+  font: 700 12px var(--mono); letter-spacing: .06em; color: var(--muted);
 }
 .term-key { padding: 2px 7px; border: 1px solid var(--line-strong); border-radius: 4px; color: var(--muted-2); }
 .term-log {
@@ -76,7 +76,7 @@
 .term-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--line); }
 .term-chip {
   min-height: 32px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 6px;
-  font: 700 11.5px var(--mono); color: var(--ink-soft); transition: color .15s ease, border-color .15s ease, background .15s ease;
+  font: 700 12px var(--mono); color: var(--ink-soft); transition: color .15s ease, border-color .15s ease, background .15s ease;
 }
 .term-chip:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .term-prompt { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid var(--line); font: 13px var(--mono); min-height: 48px; }
@@ -104,12 +104,12 @@
 .boot-head { color: var(--accent); text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 45%, transparent); }
 .boot-ok { color: var(--ink-soft); }
 .boot-caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: var(--accent); animation: blink 1s steps(1) infinite; }
-.boot-skip { position: absolute; left: clamp(24px, 8vw, 120px); bottom: 28px; font: 11px var(--mono); letter-spacing: .08em; color: var(--muted-2); }
+.boot-skip { position: absolute; left: clamp(24px, 8vw, 120px); bottom: 28px; font: 12px var(--mono); letter-spacing: .08em; color: var(--muted-2); }
 
 /* ---------- Paleta de comandos ---------- */
 .palette-trigger {
   display: none; min-width: 44px; min-height: 44px; padding: 0 10px; align-items: center; justify-content: center;
-  border: 1px solid var(--line-strong); border-radius: 8px; font: 700 11px var(--mono); letter-spacing: .04em; color: var(--muted);
+  border: 1px solid var(--line-strong); border-radius: 8px; font: 700 12px var(--mono); letter-spacing: .04em; color: var(--muted);
   transition: color .15s ease, border-color .15s ease;
 }
 .palette-trigger:hover { color: var(--accent); border-color: var(--accent); }
@@ -128,18 +128,18 @@
 }
 .palette-input::placeholder { color: var(--muted-2); }
 .palette-list { list-style: none; margin: 0; padding: 6px; overflow: auto; }
-.palette-group { padding: 12px 12px 4px; font: 800 10.5px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); }
+.palette-group { padding: 12px 12px 4px; font: 800 12px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted-2); }
 .palette-item {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 42px; padding: 0 12px;
   border-radius: 8px; font-size: 14.5px; color: var(--ink-soft); cursor: pointer;
 }
 .palette-item.is-active { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--ink); }
-.palette-hint-r { font: 11px var(--mono); color: var(--muted-2); }
+.palette-hint-r { font: 12px var(--mono); color: var(--muted-2); }
 .palette-empty { padding: 18px; color: var(--muted); font-size: 14px; }
-.palette-foot { padding: 10px 16px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--muted-2); }
+.palette-foot { padding: 10px 16px; border-top: 1px solid var(--line); font: 12px var(--mono); color: var(--muted-2); }
 
 /* ---------- Casos: ficha técnica, numeral fantasma, foco, scanlines ---------- */
-.spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 16px 0 0; font: 600 11.5px/1.5 var(--mono); }
+.spec { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; margin: 16px 0 0; font: 600 12px/1.5 var(--mono); }
 .spec div { display: contents; }
 .spec dt { color: var(--muted-2); letter-spacing: .12em; }
 .spec dd { margin: 0; color: var(--ink-soft); }
