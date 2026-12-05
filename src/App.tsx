@@ -304,6 +304,7 @@ function ProjectImage({
     []
   );
 
+  const [loaded, setLoaded] = useState(false);
   if (!project.screenshot) return null;
 
   const poster = project.poster || project.posterWebp || project.screenshot;
@@ -320,7 +321,7 @@ function ProjectImage({
   };
 
   return (
-    <picture onMouseEnter={startPlay} onMouseLeave={stopPlay} onFocus={startPlay} onBlur={stopPlay}>
+    <picture className="media-picture" onMouseEnter={startPlay} onMouseLeave={stopPlay} onFocus={startPlay} onBlur={stopPlay}>
       {!animated && project.screenshotWebp && <source srcSet={project.screenshotWebp} type="image/webp" />}
       <img
         className={className}
@@ -330,7 +331,10 @@ function ProjectImage({
         height={project.height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
       />
+      {!loaded && <span className="media-skeleton" aria-hidden="true" />}
     </picture>
   );
 }

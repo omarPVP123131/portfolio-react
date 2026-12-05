@@ -43,7 +43,7 @@
   border: 1px solid var(--line-strong); border-radius: 10px;
   background: color-mix(in srgb, var(--panel-3) 94%, transparent);
   box-shadow: 0 22px 56px rgba(0, 0, 0, .42), 0 0 44px color-mix(in srgb, var(--accent) 7%, transparent);
-  animation: hero-rise .62s var(--ease) .18s both;
+  animation: hero-rise var(--dur-4) var(--ease) var(--dur-2) both;
 }
 .term-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -76,7 +76,7 @@
 .term-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--line); }
 .term-chip {
   min-height: 32px; padding: 0 11px; border: 1px solid var(--line-strong); border-radius: 6px;
-  font: 700 12px var(--mono); color: var(--ink-soft); transition: color .15s ease, border-color .15s ease, background .15s ease;
+  font: 700 12px var(--mono); color: var(--ink-soft); transition: color var(--dur-1) ease, border-color var(--dur-1) ease, background var(--dur-1) ease;
 }
 .term-chip:hover { color: var(--accent); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .term-prompt { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid var(--line); font: 13px var(--mono); min-height: 48px; }
@@ -97,7 +97,7 @@
 /* ---------- Arranque ---------- */
 .boot {
   position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; justify-content: center;
-  padding: 0 clamp(24px, 8vw, 120px); background: var(--bg); transition: opacity .26s ease;
+  padding: 0 clamp(24px, 8vw, 120px); background: var(--bg); transition: opacity var(--dur-3) ease;
 }
 .boot.is-leaving { opacity: 0; }
 .boot-log { margin: 0; font: 600 clamp(12px, 1.6vw, 15px)/1.95 var(--mono); }
@@ -110,7 +110,7 @@
 .palette-trigger {
   display: none; min-width: 44px; min-height: 44px; padding: 0 10px; align-items: center; justify-content: center;
   border: 1px solid var(--line-strong); border-radius: 8px; font: 700 12px var(--mono); letter-spacing: .04em; color: var(--muted);
-  transition: color .15s ease, border-color .15s ease;
+  transition: color var(--dur-1) ease, border-color var(--dur-1) ease;
 }
 .palette-trigger:hover { color: var(--accent); border-color: var(--accent); }
 @media (min-width: 760px) { .palette-trigger { display: inline-flex; } }
@@ -165,7 +165,7 @@
 @media (hover: hover) {
   .case::after {
     content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; border-radius: inherit;
-    transition: opacity .25s ease;
+    transition: opacity var(--dur-3) ease;
     background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 10%, transparent), transparent 62%);
   }
   .case:hover::after, .case:hover .case-media::after { opacity: 1; }
