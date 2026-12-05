@@ -1,18 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { flair } from "../data/flair-copy";
 import { Language } from "../types";
-
-const KEY = "portfolio-boot-seen";
-
-export const shouldBoot = (): boolean => {
-  try {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-    if (window.location.hash) return false;
-    return window.sessionStorage.getItem(KEY) !== "1";
-  } catch {
-    return false;
-  }
-};
+import { BOOT_STORAGE_KEY } from "../lib/shouldBoot";
 
 export default function BootScreen({
   language,
@@ -40,7 +29,7 @@ export default function BootScreen({
       if (done) return;
       done = true;
       try {
-        window.sessionStorage.setItem(KEY, "1");
+        window.sessionStorage.setItem(BOOT_STORAGE_KEY, "1");
       } catch {
         /* optional */
       }

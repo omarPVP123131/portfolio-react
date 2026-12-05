@@ -4,7 +4,7 @@ import posterManifest from "./generated/poster-srcset.json";
 import { Language, Project, ThemeVariant } from "./types";
 import { flair } from "./data/flair-copy";
 import { TermCtx } from "./lib/terminal";
-import { shouldBoot } from "./components/BootScreen";
+import { shouldBoot } from "./lib/shouldBoot";
 import type { PaletteItem } from "./components/CommandPalette";
 import HeroTerminal from "./components/HeroTerminal";
 import HexField from "./components/HexField";

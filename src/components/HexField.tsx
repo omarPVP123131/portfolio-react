@@ -1,4 +1,3 @@
-import React from "react";
 
 const TEXT = "OMAR PALOMARES VELASCO // PORTIX OS // LUMEN // ZAPHYR // RUST // WASM // ";
 

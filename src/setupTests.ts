@@ -1,4 +1,9 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
+import { afterEach } from "vitest";
+import { cleanup } from "@testing-library/react";
+
+// Limpieza del DOM entre pruebas (vitest no expone globals por defecto).
+afterEach(cleanup);
 
 // jsdom lacks matchMedia / observers / scrollTo — minimal polyfills for the suite.
 if (typeof window !== "undefined") {

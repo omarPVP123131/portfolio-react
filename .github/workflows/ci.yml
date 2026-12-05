@@ -36,7 +36,7 @@ jobs:
         run: npx tsc --noEmit
 
       - name: Tests
-        run: CI=true npx react-scripts test --watchAll=false --ci
+        run: npm test
 
       - name: Build
         run: npm run build
