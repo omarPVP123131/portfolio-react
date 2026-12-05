@@ -138,8 +138,10 @@ button { color: inherit; background: none; border: 0; padding: 0; cursor: pointe
 .site-header {
   position: sticky; z-index: 40; top: 0;
   border-bottom: 1px solid var(--line);
+  background: var(--bg);
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 .header-inner {
   width: min(var(--canvas), calc(100% - var(--pad-inline) * 2)); min-height: 60px; margin: auto;

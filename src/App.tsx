@@ -275,16 +275,29 @@ function ProjectImage({
   className,
   alt,
   eager = false,
+  autoplay = false,
   sizes,
 }: {
   project: Project;
   className?: string;
   alt: string;
   eager?: boolean;
+  autoplay?: boolean;
   sizes?: string;
 }) {
   const timerRef = useRef<number | null>(null);
-  const [playing, setPlaying] = useState(eager);
+  // Autoplay solo con hover fino (desktop): en táctil se muestra el poster —
+  // el GIF de Portix es la secuencia de arranque (casi negro) y en un teléfono
+  // no hay hover con el que reanudarlo.
+  const [playing, setPlaying] = useState(() => {
+    const animatedNow = project.animated === true && !prefersReducedMotion();
+    if (!autoplay || !animatedNow) return false;
+    return (
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches
+    );
+  });
   const animated = project.animated === true && !prefersReducedMotion();
 
   // Prefetch the animation once the page is idle (hover-capable + economical networks only)
@@ -410,6 +423,7 @@ function ProjectCard({
             className="case-shot"
             alt={project.screenshotAlt?.[language] || ""}
             eager={eager}
+            autoplay={eager}
             sizes="(max-width: 720px) 100vw, (max-width: 1100px) 60vw, 660px"
           />
         )}
@@ -1011,6 +1025,7 @@ function App() {
               className="lightbox-img"
               alt={lightbox.screenshotAlt?.[language] || lightbox.title}
               eager
+              autoplay
               sizes="(max-width: 720px) 100vw, 1100px"
             />
             <p className="lightbox-caption">{t.lightboxHint}</p>

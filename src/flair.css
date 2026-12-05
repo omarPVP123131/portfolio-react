@@ -87,9 +87,10 @@
 }
 .term-prompt input::placeholder { color: var(--muted-2); }
 @media (max-width: 720px) {
-  .term-log { height: 300px; }
+  .term-log { height: 280px; }
   .term-prompt input { font-size: 16px; }
   .term-key { display: none; }
+  .term-img { max-height: 132px; }
 }
 .is-booting .availability, .is-booting .hero-name, .is-booting .hero-role, .is-booting .hero-accent,
 .is-booting .hero-body, .is-booting .hero-actions, .is-booting .hero-meta, .is-booting .term { animation-play-state: paused; }
