@@ -43,8 +43,8 @@ export const projects: Project[] = [
     status: { label: { es: "En desarrollo activo", en: "Actively developing" }, tone: "building" },
     screenshot: "/images/project-lumen-real.webp",
     posterWebp: "/images/project-lumen-poster.webp",
-    width: 2880,
-    height: 1880,
+    width: 1918,
+    height: 1252,
     screenshotAlt: {
       es: "Playground de Lumen en el navegador: código a la izquierda y el árbol fractal en el lienzo.",
       en: "Lumen playground in the browser: code on the left, fractal tree on the canvas.",
