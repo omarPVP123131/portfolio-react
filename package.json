@@ -29,7 +29,7 @@
     "playwright-core": "^1.49.1",
     "typescript": "~5.7",
     "vite": "^6.4.6",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   },
   "description": "Portafolio personal bilingüe (ES/EN) de Omar Palomares Velasco — sistemas y software en Rust.",
   "author": "Omar Palomares Velasco",
