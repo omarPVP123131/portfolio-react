@@ -1,15 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { projects } from "./data/projects";
 import posterManifest from "./generated/poster-srcset.json";
 import { Language, Project, ThemeVariant } from "./types";
 import { flair } from "./data/flair-copy";
 import { TermCtx } from "./lib/terminal";
-import BootScreen, { shouldBoot } from "./components/BootScreen";
-import CommandPalette, { PaletteItem } from "./components/CommandPalette";
+import { shouldBoot } from "./components/BootScreen";
+import type { PaletteItem } from "./components/CommandPalette";
 import HeroTerminal from "./components/HeroTerminal";
 import HexField from "./components/HexField";
 import "./app.css";
 import "./flair.css";
+
+// Code-split (§8): la paleta se abre con Ctrl/⌘+K y el boot puede repetirse
+// desde la paleta — ninguno es necesario en la primera pintura.
+const BootScreen = lazy(() => import("./components/BootScreen"));
+const CommandPalette = lazy(() => import("./components/CommandPalette"));
 
 const EMAIL = "omarpalvel@gmail.com";
 const GITHUB_URL = "https://github.com/omarPVP123131";
@@ -713,7 +718,7 @@ function App() {
 
   return (
     <div className={`portfolio-shell${booting ? " is-booting" : ""}`}>
-      {booting && <BootScreen language={language} projectCount={projects.length} onDone={() => setBooting(false)} />}
+      {booting && <Suspense fallback={null}><BootScreen language={language} projectCount={projects.length} onDone={() => setBooting(false)} /></Suspense>}
       <div className="scroll-progress" ref={progressRef} aria-hidden="true" />
       <div className="addr-readout" ref={addrRef} aria-hidden="true">0x0000</div>
       <a className="skip-link" href="#main">
@@ -969,7 +974,7 @@ function App() {
       </main>
 
       {paletteOpen && (
-        <CommandPalette language={language} items={paletteItems} onClose={() => setPaletteOpen(false)} />
+        <Suspense fallback={null}><CommandPalette language={language} items={paletteItems} onClose={() => setPaletteOpen(false)} /></Suspense>
       )}
 
       {lightbox && (

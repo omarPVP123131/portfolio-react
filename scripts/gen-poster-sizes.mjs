@@ -25,18 +25,17 @@ for (const file of posters) {
   const originalW = sizeOf(full);
   const entries = [];
   for (const w of [640, 960]) {
+    if (w >= originalW) continue; // sin upscale: el original ya es ≤ w
     const variant = join(imagesDir, `${base}-${w}.webp`);
     if (!existsSync(variant)) {
       execFileSync("magick", [full, "-resize", `${w}x>`, "-quality", "78", variant]);
     }
-    const variantW = sizeOf(variant);
-    // Las variantes sin `>` no escalan: si no encogió, el descriptor duplicaría al original.
-    if (variantW < originalW) entries.push([`/images/${base}-${w}.webp`, variantW]);
+    entries.push([`/images/${base}-${w}.webp`, sizeOf(variant)]);
   }
   entries.push([`/images/${file}`, originalW]);
   const srcset = entries.map(([url, w]) => `${url} ${w}w`).join(", ");
-  manifest[`/images/${file}`] = { srcset, width: originalW };
+  manifest[`/images/${file}`] = { srcset };
 }
 
-writeFileSync(outFile, JSON.stringify(manifest, null, 2) + "\n");
+writeFileSync(outFile, JSON.stringify(manifest) + "\n");
 console.log(`poster-srcset.json: ${Object.keys(manifest).length} posters`);
