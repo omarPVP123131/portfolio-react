@@ -189,3 +189,53 @@
 @media (prefers-reduced-motion: reduce) {
   .case-media::after { transition: none; }
 }
+
+/* ===== v6.4.0: pantallas chicas — aire, jerarquía, menos ruido ===== */
+@media (max-width: 480px) {
+  /* Titulares con rag natural */
+  .hero-name, .section-head h2, .section-head-compact h3, .contact-section h2 { text-wrap: balance; }
+  .hero-body, .case-detail, .workshop-detail, .section-aside { text-wrap: pretty; }
+  .hero-name { margin-top: 18px; letter-spacing: -0.035em; }
+
+  /* Versalitas monoespaciadas al servicio, no gritando */
+  .kicker { font-size: 10px; letter-spacing: .13em; }
+  .hero-role { font-size: 10.5px; letter-spacing: .08em; line-height: 1.65; margin-top: 10px; }
+  .hero-meta-item dt { font-size: 9px; letter-spacing: .1em; color: var(--muted-2); }
+  .hero-meta-item dd { font-size: 10.5px; }
+  .case-category, .case-number, .status { font-size: 9px !important; letter-spacing: .09em !important; }
+
+  /* Insignia en una línea */
+  .availability {
+    flex-wrap: nowrap; font-size: 9px; letter-spacing: .05em; padding: 6px 10px; gap: 6px;
+    white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* Jerarquía del hero, mismo orden, menos presión */
+  .hero-accent { font-size: 15px; line-height: 1.45; margin-top: 10px; }
+  .hero-body { font-size: 14px; line-height: 1.62; max-width: none; margin-top: 10px; }
+  .hero-actions { gap: 12px; margin-top: 18px; }
+  .hero-meta { gap: 10px; margin-top: 14px; }
+  .hero-meta-item { gap: 10px; }
+  .hero-meta-item dt { min-width: 60px; }
+
+  /* Terminal: fuera la imagen del Portix (la misma captura aparece en la tarjeta) y más aire para el log */
+  .term-img { display: none; }
+  .term-log { height: 235px; font-size: 11.5px; line-height: 1.55; padding: 12px 14px; }
+  .term-chips { gap: 6px; padding: 8px 12px; }
+  .term-chip { min-height: 30px; font-size: 11px; padding: 0 10px; }
+  .term-prompt { min-height: 44px; }
+
+  /* Header: menos chrome, más aire */
+  .header-inner { min-height: 52px; }
+  .site-nav a { min-height: 34px; font-size: 11.5px; }
+  .cv-button { min-height: 42px; font-size: 11.5px; }
+
+  /* Secciones: respirar un poco más entre bloques grandes */
+  .section-head h2 { font-size: clamp(1.65rem, 8.2vw, 2.1rem); }
+  .contact-section h2 { font-size: clamp(1.7rem, 8.6vw, 2.2rem); }
+}
+@media (max-width: 340px) {
+  .hero-name { font-size: clamp(2rem, 11vw, 2.3rem); }
+  .availability { font-size: 8px; padding: 5px 8px; }
+  .term-log { height: 220px; }
+}
