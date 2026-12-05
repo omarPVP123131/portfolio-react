@@ -44,8 +44,8 @@ export const projects: Project[] = [
     screenshot: "/images/project-lumen-real.webp",
     poster: "/images/project-lumen-real.png",
     posterWebp: "/images/project-lumen-poster.webp",
-    width: 1280,
-    height: 800,
+    width: 2880,
+    height: 1880,
     screenshotAlt: {
       es: "Playground de Lumen en el navegador: código a la izquierda y el árbol fractal en el lienzo.",
       en: "Lumen playground in the browser: code on the left, fractal tree on the canvas.",
@@ -125,10 +125,10 @@ export const projects: Project[] = [
     width: 1280,
     height: 800,
     screenshotAlt: {
-      es: "POS Rust: venta abierta de Coca-Cola y frijol negro, total $47.00, caja abierta.",
-      en: "POS Rust: open sale of Coke and black beans, $47.00 total, register open.",
+      es: "POS Rust: ticket en curso con frijol negro 900 g ×1 y Coca-Cola 600 ml ×2, TOTAL $65.00 (IVA incluido), caja abierta con fondo de $500.00.",
+      en: "POS Rust: open ticket with black beans 900 g ×1 and Coke 600 ml ×2, TOTAL $65.00 (VAT included), register opened with a $500.00 float.",
     },
-    caption: "pos — $47.00 en Coca-Cola y frijol negro, caja abierta",
+    caption: "pos — $65.00 en frijol negro y Coca-Cola, caja abierta",
   },
   {
     slug: "netsniffer",
@@ -203,7 +203,14 @@ export const projects: Project[] = [
     link: "https://github.com/omarPVP123131/Abada-Lang",
     section: "more",
     status: { label: { es: "En desarrollo activo · v0.9.0", en: "Actively developing · v0.9.0" }, tone: "building" },
-    caption: "ábada-lang — decimales exactos, contratos verificados",
+    screenshot: "/images/project-abada-real.webp",
+    width: 1280,
+    height: 800,
+    screenshotAlt: {
+      es: "abada_checker en la terminal: facturacion.aba aceptado, un E0205 con diagnóstico detallado y la auditoría de obligaciones declaradas.",
+      en: "abada_checker in the terminal: facturacion.aba accepted, one E0205 with a detailed diagnostic, and the declared-obligations audit.",
+    },
+    caption: "ábada-lang — checker con diagnósticos reales",
   },
   {
     slug: "math-lab",
@@ -218,6 +225,13 @@ export const projects: Project[] = [
     link: "https://github.com/omarPVP123131/Math-Lab",
     section: "more",
     status: { label: { es: "Disponible", en: "Available" }, tone: "available" },
+    screenshot: "/images/project-mathlab-real.webp",
+    width: 1920,
+    height: 1333,
+    screenshotAlt: {
+      es: "Math Lab en el navegador: ejercicio «De comprensión a extensión» del álgebra superior, con la fórmula renderizada y el campo de respuesta bajo ella.",
+      en: "Math Lab in the browser: “From set-builder to roster form” exercise, formula rendered with the answer field below.",
+    },
     caption: "math-lab — práctica exacta, sin conexión",
   },
   {
@@ -233,7 +247,15 @@ export const projects: Project[] = [
     link: "https://github.com/omarPVP123131/Autofact",
     section: "more",
     status: { label: { es: "En desarrollo", en: "In development" }, tone: "building" },
-    caption: "autofact — automatización determinista, 20 TPS",
+    screenshot: "/images/project-autofact-real.webp",
+    screenshotWebp: "/images/project-autofact-real.webp",
+    width: 1100,
+    height: 820,
+    screenshotAlt: {
+      es: "Autofact: la «Fábrica de prueba» en 3D — cintas transportadoras, hornos y ensambladores, con el panel «Mapa ampliado [F4]» y la base EV-07.",
+      en: "Autofact: the “Test factory” in 3D — conveyor belts, furnaces and assemblers, with the “Expanded map [F4]” panel and base EV-07.",
+    },
+    caption: "autofact — fábrica de prueba, 20 TPS determinista",
   },
   {
     slug: "lomp",
