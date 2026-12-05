@@ -11,7 +11,7 @@ Portafolio personal, bilingüe (ES/EN), de **Omar Palomares Velasco** — desarr
 > **English:** Personal bilingual portfolio of Omar Palomares Velasco — a systems-focused software engineer in Mexico. Editorial dark identity, self-hosted type, real captures only, prudent claims. Spanish is the primary reading language; the site toggles ES/EN.
 
 - **Repositorio:** https://github.com/omarPVP123131
-- **Estado:** v5.6 (2026-12-05). En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades del paquete: piano retirado, SEO completo (og.png 1200×630, canonical, JSON-LD, `sitemap.xml`), Lighthouse **95 / Accesibilidad 96 / Best Practices 96 / SEO 100**, carga inicial 1134 KB → 452 KB (fuentes hasheadas, WebP animados, eager solo en el primer proyecto), manifest PWA completo (`maskable`, `scope`, `id`), CI (`tsc --noEmit` + build) y Dependabot. Se retiró la sección de música (piano) para enfocar el taller en producto.
+- **Estado:** v5.7 (2026-12-05). Lighthouse re-medido tras la migración a capturas reales: **móvil 99 / 100 / 100 / 100** · **desktop 100 / 100 / 100 / 100** (Performance / Accesibilidad / Best Practices / SEO), LCP móvil 1.9 s, CLS 0.005. Carga inicial 452 KB → ~506 KB incluidas fuentes con preload. Paquete de mejora (10 puntos): contraste AA en los 4 temas (`--muted-2`), escala tipográfica fluida, preload de fuentes, skeletons de captura, tokens de movimiento (`--dur-1..4`, `--stagger`), densidad móvil y tap-targets ≥ 34 px, `srcset`/`sizes` para posters (640/960/original), code-split de paleta y boot, presupuesto en CI (assets + bundle + contraste + tests) y suite de tests (7/7). Novedades anteriores del paquete v5.6: En vivo en https://portfolio-react-nine-xi.vercel.app/ — redespliegue automático en cada push a `main`. Novedades del paquete: piano retirado, SEO completo (og.png 1200×630, canonical, JSON-LD, `sitemap.xml`), Lighthouse **95 / Accesibilidad 96 / Best Practices 96 / SEO 100**, carga inicial 1134 KB → 452 KB (fuentes hasheadas, WebP animados, eager solo en el primer proyecto), manifest PWA completo (`maskable`, `scope`, `id`), CI (`tsc --noEmit` + build) y Dependabot. Se retiró la sección de música (piano) para enfocar el taller en producto.
 
 ---
 
@@ -93,7 +93,7 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 |---|---|
 | `npm start` | Servidor de desarrollo con hot reload |
 | `npm run build` | Build de producción en `build/` (minificado, con media hasheado) |
-| `npm test` | Runner de tests de CRA (actualmente **sin suite de tests** — ver [Limitaciones](#limitaciones-conocidas)) |
+| `npm test` | Suite de humo con Testing Library (**7/7**: render, idioma, paleta Ctrl+K, lightbox + focus trap, capturas) |
 | `npm ci` | Instalación limpia y reproducible desde `package-lock.json` |
 
 ## Estructura del repositorio
@@ -128,17 +128,17 @@ No hay variables de entorno que configurar: el sitio es estático y no llama a n
 
 ## Accesibilidad y calidad
 
-Medido sobre el build estático (Chromium headless, 2026-11-24):
+Medido sobre el sitio en vivo (Lighthouse 12, Chromium headless, 2026-12-05):
 
-| Categoría | Score |
-|---|---|
-| Performance | 89–92 (varía por corrida local; ver limitaciones) |
-| **Accessibility** | **100** |
-| Best Practices | **100** |
-| SEO | **100** |
+| Categoría | Móvil | Desktop |
+|---|---|---|
+| Performance | **99** | **100** |
+| **Accessibility** | **100** | **100** |
+| Best Practices | **100** | **100** |
+| SEO | **100** | **100** |
 
-- CLS ≈ 0.001, TBT ≤ 40 ms.
-- Targets táctiles reales ≥ 24 px (dots de tema con caja de 26 px) y ≥ 44 px en nav/acciones.
+- CLS ≈ 0.005 / 0.015, TBT 50 ms / 0 ms, LCP 1.9 s / 0.4 s.
+- Targets táctiles reales ≥ 24 px (dots de tema con caja de 34 px) y ≥ 44 px en nav/acciones.
 - Nombres accesibles alineados con el texto visible (WCAG 2.5.3); lightbox con rol de diálogo, cierre con Escape y restauración de foco; skip-link; `:focus-visible` visible; `prefers-reduced-motion` respetado.
 - QA multi-ancho con Playwright (320/375/768/1024/1440 × ES/EN): cero desbordes horizontales, cero errores de consola; el alto total de página en 375 px bajó de ~7,360 a ~6,460 px tras la compactación v5.3.
 - Contraste mínimo AA en los 4 temas (tokens `--muted-2` por tema).
@@ -176,15 +176,13 @@ verifica tipos en cada push y PR; Dependabot propone actualizaciones semanales.
 
 ## Limitaciones conocidas
 
-- **`npm test` no tiene suite** — la verificación es build limpio + type-check
-  (`tsc --noEmit`) + QA visual multi-ancho + Lighthouse (95/96/96/100). Una
-  suite de humo (render sin errores) sería bienvenida.
-- **LCP ~2.8 s:** el arranque `OP.SYS` (~0.9 s, una vez por sesión) retrasa el
-  primer contenido significativo por diseño. Es la firma visual del sitio; se
-  puede saltar con cualquier tecla o clic.
-- **Despliegue pendiente:** `vercel.json` está listo, pero la importación del
-  repositorio en Vercel aún no se ha hecho. El dominio en `index.html`,
-  `robots.txt` y `sitemap.xml` es placeholder hasta entonces.
+- **Cobertura de tests mínima (7 pruebas de humo):** verifican render, cambio de
+  idioma, paleta (Ctrl+K / Escape / filtrado) y lightbox (apertura, cierre con
+  restauración de foco, focus trap). No hay aún pruebas de captura de píxeles ni
+  E2E; la QA visual multi-ancho se sigue haciendo manualmente.
+- **Boot `OP.SYS`:** el primer arranque de la sesión retrasa ~0.9 s el primer
+  contenido significativo por diseño (la firma visual del sitio). Se puede
+  saltar con cualquier tecla o clic.
 - **0 dependencias sin uso** (EmailJS, framer-motion, swiper, Radix,
   shadcn/tailwind…); se eliminaron en v5.3 junto con `components.json`,
   `tailwind.config.js`, `postcss.config.js` y el helper `cn()`. El grafo de
