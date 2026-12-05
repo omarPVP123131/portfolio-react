@@ -31,3 +31,8 @@ yarn-error.log*
 # Artefactos generados / empaquetados
 /HISTORIAL-GIT.bundle
 docs/audit/
+
+# Playwright
+e2e-results/
+test-results/
+playwright-report/

@@ -43,3 +43,8 @@ jobs:
 
       - name: Presupuesto de bundle (entry ≤ 90 kB gzip, CSS ≤ 15 kB)
         run: node scripts/check-bundle.mjs
+
+      - name: Playwright E2E (Chromium)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run e2e
